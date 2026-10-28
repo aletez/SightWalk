@@ -93,7 +93,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         if not self.authorized():
-            return self.send(401, {"error": "Unauthorized. Run 'SightWalk: Set Up Agent Bridge' "
+            return self.send(401, {"error": "Unauthorized. Run 'SightWalk: Set Up Server' "
                                             "in Sublime and register the server again."})
         message = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
         headers = []
@@ -131,18 +131,21 @@ def stop_server():
 
 
 def settings_changed():
-    """A new token applies at once; a new port restarts the server."""
+    """A new token applies at once; a new port restarts the server; the first token starts it."""
     port = subl_executor.CONFIG["port"]
     subl_executor.load_config()
     if SERVER is not None and subl_executor.CONFIG["port"] != port:
         stop_server()
+    if SERVER is None and subl_executor.CONFIG["token"]:
         start_server()
 
 
 def start():
+    """No port is opened before 'SightWalk: Set Up Server' has made a token."""
     sublime.load_settings(SETTINGS_FILE).add_on_change("sight_walk_bridge", settings_changed)
     subl_executor.load_config()
-    start_server()
+    if subl_executor.CONFIG["token"]:
+        start_server()
 
 
 def stop():

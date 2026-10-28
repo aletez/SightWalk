@@ -164,6 +164,10 @@ Changed, not yet verified in Sublime:
 - Conversation pane: transcript guard, prompt kept at the bottom by a filler phantom, conversation syntax.
 - Repo-relative header paths, `~` in specs, suffix matching at path separators.
 
+Changed, unverified (Jakub, 2026-10-28, the public branch for Package Control; the full plugin stays on branch `jakub`):
+- The server opens its port only once a token exists: after "SightWalk: Set Up Server" (renamed from Set Up Agent Bridge), not at every start.
+- Removed from `main`: the Restart (technical) command and the Alt+wheel mousemap (its command no longer existed). `.gitattributes` leaves docs, tests, tools and the notes out of the package. The theme files say that every rule depends on SightWalk's flag.
+
 Open:
 - To decide (Jakub, 2026-10-12): where and when the buttons "Change the metaphor" and "References without sentinel" should be visible. Removed for now (with `views.bench_button`); the guide still understands "Change the metaphor." typed on the bench, and `sight_walk_toggle_sentinels` still toggles the underlines.
 - Jakub's colour-scheme plugin (Packages/SyntaxColorScheme) is meant for Package Control, so it has nothing specific to SightWalk (2026-10-12). Open: a SightWalk view whose scheme another plugin replaces loses its gutter colour; SightWalk could notice and derive again, on its own side.

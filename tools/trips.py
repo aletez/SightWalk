@@ -116,11 +116,10 @@ TRIPS = [
      ["ontology.trip_data", "ontology.transition_data", "ontology.informator_data", "ontology.tour_data"]),
     ("Plugin start and stop",
      "Sublime loads the plugin, which starts its MCP server; a new port restarts it; on unload, "
-     "trips close and the server stops. The Restart command makes Sublime reload the plugin.",
+     "trips close and the server stops.",
      ["sight_walk.plugin_loaded", "subl_mcp_http.start", "subl_executor.load_config", "subl_mcp_http.start_server",
       "subl_mcp_http.settings_changed", "subl_mcp_http.stop_server", "sight_walk.plugin_unloaded",
-      "subl_scrollbars.reader_focused", "state.close_all", "subl_mcp_http.stop",
-      "subl_setup.SightWalkRestartCommand.run"]),
+      "subl_scrollbars.reader_focused", "state.close_all", "subl_mcp_http.stop"]),
     ("A new reader window",
      "The window and every view but the sights.",
      ["subl_executor.new_reader", "subl_reader.Reader.__init__", "subl_reader.Reader.make_side_views", "subl_views.bench_font", "subl_views.match_font",

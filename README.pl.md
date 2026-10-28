@@ -222,7 +222,7 @@ Wymagania: macOS, Linux albo Windows; [Sublime Text 4](https://www.sublimetext.c
    ```bash
    ln -s "$PWD" ~/Library/Application\ Support/Sublime\ Text/Packages/SightWalk
    ```
-2. W Sublime uruchom z palety poleceń **SightWalk: Set Up Agent Bridge**. Utworzy token i
+2. W Sublime uruchom z palety poleceń **SightWalk: Set Up Server**. Utworzy token i
    położy polecenie rejestracji w schowku.
 3. Wklej to polecenie w terminalu i je uruchom (`claude mcp add … sight-walk …`).
 4. Otwórz sesję Claude Code w swoim projekcie i poproś na przykład: *„Użyj sight-walk, żeby

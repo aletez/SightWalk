@@ -1,4 +1,4 @@
-"""Command palette: 'SightWalk: Set Up Agent Bridge'. The plugin serves MCP over HTTP itself (see
+"""Command palette: 'SightWalk: Set Up Server'. The plugin serves MCP over HTTP itself (see
 mcp_http), so setting up is a token and one line for Claude Code."""
 
 import json
@@ -12,7 +12,7 @@ from .config import DEFAULT_PORT, SETTINGS_FILE
 
 FOLDER = os.path.join(os.path.expanduser("~"), ".sight_walk")
 
-INSTRUCTIONS = """SightWalk: agent bridge set up.
+INSTRUCTIONS = """SightWalk: server set up.
 
 1. Register SightWalk in Claude Code. This line is already on your clipboard:
 
@@ -62,11 +62,3 @@ def show_instructions(window, text):
     panel.run_command("sight_walk_replace", {"text": text})
     window.run_command("show_panel", {"panel": "output.sight_walk_setup"})
 
-
-class SightWalkRestartCommand(sublime_plugin.ApplicationCommand):
-    """Temporary, technical: touches sight_walk.py, so Sublime reloads the plugin; that closes the
-    trips and the guide SightWalk started, and the next message on a bench starts a fresh one."""
-
-    def run(self):
-        entry = os.path.join(sublime.packages_path(), "SightWalk", "sight_walk.py")
-        os.utime(entry, None)

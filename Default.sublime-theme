@@ -1,5 +1,6 @@
 // Merged into Sublime's own theme of the same name. While a SightWalk reader has the focus, the
 // plugin sets "sight_walk_hide_scroll_bars" (in memory only), and these rules hide scroll bars.
+// Every rule is conditional on that flag: without it the theme is exactly as before.
 {
     "rules": [
         {"class": "scroll_bar_control", "settings": ["sight_walk_hide_scroll_bars"], "layer0.opacity": 0.0},

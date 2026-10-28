@@ -18,7 +18,7 @@ Console (View > Show Console): `reloading plugin SightWalk.sight_walk`, with no 
 
 ## 2. Setup command
 
-Command palette: **SightWalk: Set Up Agent Bridge**. Pass:
+Command palette: **SightWalk: Set Up Server**. Pass:
 - An output panel with three steps appears.
 - `~/.sight_walk/config.json` holds the token and port, `-rw-------`.
 - The clipboard holds `claude mcp add --scope user --transport http sight-walk http://127.0.0.1:47321/mcp --header "Authorization: Bearer …"`.

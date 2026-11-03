@@ -1,7 +1,7 @@
 {
  "name": "primary+g",
  "kind": "run",
- "commit": "d035c0cfe2ebe15164e577941cd2ce49f33fd280",
+ "commit": "22b9adca8ba220b39371d2c91add28ff8e663fa6",
  "story": "In a trip: from the sights to the bench and back. Elsewhere: to the open trip, or a new trip with no sights, the repository's files in their place.",
  "sights": [
   "sw/subl_commands.py:507-518",

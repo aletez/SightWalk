@@ -1,7 +1,7 @@
 {
  "name": "Here",
  "kind": "run",
- "commit": "d035c0cfe2ebe15164e577941cd2ce49f33fd280",
+ "commit": "22b9adca8ba220b39371d2c91add28ff8e663fa6",
  "story": "The caret or a selection in a sight becomes here.",
  "sights": [
   "sw/subl_commands.py:315-325",

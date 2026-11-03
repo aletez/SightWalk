@@ -1,7 +1,7 @@
 {
  "name": "The Map's nodes",
  "kind": "run",
- "commit": "d035c0cfe2ebe15164e577941cd2ce49f33fd280",
+ "commit": "22b9adca8ba220b39371d2c91add28ff8e663fa6",
  "story": "The trip's definitions and the calls its author named, as nodes for the graph.",
  "sights": [
   "sw/subl_reader.py:1311-1323",

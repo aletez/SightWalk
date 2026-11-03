@@ -1,7 +1,7 @@
 {
  "name": "An adventure opens",
  "kind": "run",
- "commit": "d035c0cfe2ebe15164e577941cd2ce49f33fd280",
+ "commit": "22b9adca8ba220b39371d2c91add28ff8e663fa6",
  "story": "show with aside: the trip recorded with its mother and opened in a window of its own, starting from the question that called it and the guide's reason.",
  "sights": [
   "sw/subl_reader.py:1074-1082",

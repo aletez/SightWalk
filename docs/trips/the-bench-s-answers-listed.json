@@ -1,7 +1,7 @@
 {
  "name": "The bench's answers listed",
  "kind": "run",
- "commit": "d035c0cfe2ebe15164e577941cd2ce49f33fd280",
+ "commit": "22b9adca8ba220b39371d2c91add28ff8e663fa6",
  "story": "The Answers tab: the bench's questions and answers by their first words; a click shows one's icons or places and brings it into the bench, a second click hides them.",
  "sights": [
   "sw/subl_reader.py:1217-1219",

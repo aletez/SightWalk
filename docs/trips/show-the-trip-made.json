@@ -1,7 +1,7 @@
 {
  "name": "`show`: the trip made",
  "kind": "run",
- "commit": "d035c0cfe2ebe15164e577941cd2ce49f33fd280",
+ "commit": "22b9adca8ba220b39371d2c91add28ff8e663fa6",
  "story": "<here at=\"(b):129\">A sight</here> is parsed from \"file:begin-end\", and <here at=\"(a):10\">its path resolved</here> for opening. <here at=\"(c):160\">A trip</here> is <calls at=\"(c):160 (d):93\">a network</calls> whose transitions <here at=\"(e):109\">must fit</here> its sights.",
  "sights": [
   "sw/spec.py:10-23",

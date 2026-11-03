@@ -22,7 +22,7 @@ Command palette: **SightWalk: Set Up Server**. Pass:
 - An output panel with three steps appears.
 - `~/.sight_walk/config.json` holds the token and port, `-rw-------`.
 - The clipboard holds `claude mcp add --scope user --transport http sight-walk http://127.0.0.1:47321/mcp --header "Authorization: Bearer …"`.
-- `Packages/User/SightWalk.sublime-settings` contains a `token`.
+- `Packages/User/SightWalk.sublime-settings` contains no `token` (a token kept there by an earlier version moves to the file at the plugin's start, and the registration stays valid).
 
 Running it again keeps the token.
 
@@ -38,6 +38,7 @@ From the repository root. A Sublime command that runs `poke.py` must start the s
 | `python3 tools/poke.py double` | Two marks on line d+3 of (a): the first in the gutter, the second on the strip between the bench and the Sights. |
 | `python3 tools/poke.py state` | JSON with `sights` and `visible`, and `here` (`"(a):12:5"`) once a sight has the caret. |
 | `python3 tools/poke.py badtoken` | `Unauthorized…` |
+| `python3 tools/poke.py badorigin` | `403 … Forbidden origin.` |
 
 ### Typing, selecting and sending without mouse or keys
 

@@ -221,6 +221,10 @@ Requirements: macOS, Linux or Windows; [Sublime Text 4](https://www.sublimetext.
 2. In Sublime, run **SightWalk: Set Up Server** from the command palette. It creates a
    token and puts the registration command on your clipboard.
 3. Paste and run that command in a terminal (`claude mcp add … sight-walk …`).
+
+   The server listens only on 127.0.0.1 and only once this token exists. **SightWalk: Stop
+   Server** closes its port until Sublime restarts or Set Up Server runs again; to keep it closed
+   for good, delete `~/.sight_walk/config.json`, which holds the token (readable by you alone).
 4. Open a Claude Code session in your project and ask, for example: *"Use sight-walk to walk me
    through what happens when a request arrives, then wait for my questions."* Or type your
    question on the bench of an empty trip (`⌘G` / `Ctrl+G` when bound) and SightWalk starts a

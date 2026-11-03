@@ -225,6 +225,10 @@ Wymagania: macOS, Linux albo Windows; [Sublime Text 4](https://www.sublimetext.c
 2. W Sublime uruchom z palety poleceń **SightWalk: Set Up Server**. Utworzy token i
    położy polecenie rejestracji w schowku.
 3. Wklej to polecenie w terminalu i je uruchom (`claude mcp add … sight-walk …`).
+
+   Serwer słucha tylko na 127.0.0.1 i dopiero wtedy, gdy token istnieje. **SightWalk: Stop
+   Server** zamyka jego port do restartu Sublime albo do ponownego Set Up Server; żeby był
+   zamknięty na stałe, usuń `~/.sight_walk/config.json`, w którym leży token (czytelny tylko dla ciebie).
 4. Otwórz sesję Claude Code w swoim projekcie i poproś na przykład: *„Użyj sight-walk, żeby
    oprowadzić mnie po tym, co się dzieje, gdy przychodzi żądanie, a potem czekaj na moje
    pytania.”* Możesz też napisać pytanie w ławce pustej wycieczki (`⌘G` / `Ctrl+G`, gdy ten skrót

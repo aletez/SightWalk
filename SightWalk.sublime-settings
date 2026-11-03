@@ -3,7 +3,8 @@
     // "SightWalk: Switch Language" in the command palette switches it.
     "language": "en",
 
-    // Port of the local bridge. The token is written to your User settings by the setup command.
+    // Port of the local bridge. The token is kept apart, in ~/.sight_walk/config.json
+    // (readable by you alone), written by the setup command.
     "port": 47321,
 
     // The header band and the gutter in the file's hue, as a share of a fully saturated colour

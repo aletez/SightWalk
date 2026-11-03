@@ -11,7 +11,7 @@ import time
 
 import sublime
 
-from . import subl_chat, subl_scrollbars, state
+from . import state, subl_chat, subl_scrollbars, tokenfile
 from .config import (DEFAULT_BENCH_SIDE, DEFAULT_CONVERSATION_HEIGHT, DEFAULT_PORT, SETTINGS_FILE,
                      TINT)
 from .marks import read_marks, untag
@@ -265,7 +265,12 @@ def wait_for_user(timeout_s=110):
 # Settings
 
 def load_config():
-    """The token Claude Code must send and the port the server listens on (see mcp_http)."""
+    """The token Claude Code must send (see tokenfile) and the port the server listens on."""
     settings = sublime.load_settings(SETTINGS_FILE)
-    CONFIG["token"] = settings.get("token")
     CONFIG["port"] = settings.get("port", DEFAULT_PORT)
+    if settings.get("token"):  # where earlier versions kept it: moved, the registration stays
+        if not tokenfile.read().get("token"):
+            tokenfile.write(settings.get("token"), CONFIG["port"])
+        settings.erase("token")
+        sublime.save_settings(SETTINGS_FILE)
+    CONFIG["token"] = tokenfile.read().get("token")

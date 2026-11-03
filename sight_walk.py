@@ -38,7 +38,7 @@ from .sw.subl_commands import (  # noqa: E402,F401
     SightWalkWindowListener,
     SightWalkZoomMapCommand,
 )
-from .sw.subl_setup import SightWalkSetupCommand  # noqa: E402,F401
+from .sw.subl_setup import SightWalkSetupCommand, SightWalkStopServerCommand  # noqa: E402,F401
 
 
 def plugin_loaded():

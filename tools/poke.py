@@ -1,6 +1,6 @@
 """Talks to the running plugin without an agent, one tool call per run, over MCP's HTTP.
 
-Usage: python3 tools/poke.py show|say|marks|double|state|close|settings|badtoken [file1 file2]
+Usage: python3 tools/poke.py show|say|marks|double|state|close|settings|badtoken|badorigin [file1 file2]
 
 Without files it shows a function of each of two of the plugin's own modules, so it works from
 any checkout. With files, the first top-level function of ten lines or more in each: show takes
@@ -19,12 +19,12 @@ DEFAULT_FILES = [os.path.join(HERE, "..", "sw", "subl_mcp_http.py"),
 CONFIG = os.path.expanduser("~/.sight_walk/config.json")
 
 
-def call(config, op, **args):
+def call(config, op, headers=(), **args):
     body = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
             "params": {"name": op, "arguments": args}}
     request = urllib.request.Request(
         "http://127.0.0.1:%d/mcp" % config["port"], json.dumps(body).encode("utf-8"),
-        {"Content-Type": "application/json", "Authorization": "Bearer " + config["token"]})
+        {"Content-Type": "application/json", "Authorization": "Bearer " + config["token"], **dict(headers)})
     try:
         reply = json.load(urllib.request.urlopen(request, timeout=60))
         print(op, "->", reply["result"]["content"][0]["text"])
@@ -81,6 +81,8 @@ def main():
         call(config, "settings")
     elif op == "badtoken":
         call(dict(config, token="wrong"), "state")
+    elif op == "badorigin":
+        call(config, "state", headers=[("Origin", "http://example.com")])
     else:
         sys.exit("Unknown operation: " + op)
 

@@ -7,6 +7,7 @@ import http.server
 import json
 import threading
 import time
+import urllib.parse
 import uuid
 
 import sublime
@@ -17,6 +18,7 @@ from .manual import MANUAL, TOOLS
 
 SERVER = None
 SESSIONS = {}  # session id: when it began
+LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
 WAIT_S = 50  # Claude Code cuts a tool call off after about 60 s
 
 
@@ -75,6 +77,12 @@ def reply(message):
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
+    def local_origin(self):
+        """No web page may call the server (DNS rebinding): a browser sends its page's Origin,
+        Claude Code sends none."""
+        origin = self.headers.get("Origin")
+        return origin is None or urllib.parse.urlsplit(origin).hostname in LOCAL_HOSTS
+
     def authorized(self):
         expected = subl_executor.CONFIG["token"] or ""
         given = self.headers.get("Authorization", "")
@@ -92,6 +100,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
+        if not self.local_origin():
+            return self.send(403, {"error": "Forbidden origin."})
         if not self.authorized():
             return self.send(401, {"error": "Unauthorized. Run 'SightWalk: Set Up Server' "
                                             "in Sublime and register the server again."})
@@ -108,6 +118,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.send(405)  # no event stream from the server
 
     def do_DELETE(self):
+        if not (self.local_origin() and self.authorized()):
+            return self.send(403)
         SESSIONS.pop(self.headers.get("Mcp-Session-Id"), None)
         self.send(200)
 
@@ -131,11 +143,17 @@ def stop_server():
 
 
 def settings_changed():
-    """A new token applies at once; a new port restarts the server; the first token starts it."""
+    """A new port restarts the server."""
     port = subl_executor.CONFIG["port"]
     subl_executor.load_config()
     if SERVER is not None and subl_executor.CONFIG["port"] != port:
         stop_server()
+        start_server()
+
+
+def ensure_running():
+    """Set Up Server opens the port again after Stop Server, with the same token."""
+    subl_executor.load_config()
     if SERVER is None and subl_executor.CONFIG["token"]:
         start_server()
 

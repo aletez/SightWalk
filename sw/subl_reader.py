@@ -39,7 +39,6 @@ CLASS = re.compile(r"^\s*class\s+(\w+)")
 EMPTY_HEADER = 0.05  # a header's height in a trip with no sights, as a share (nothing measured)
 ARROWS = {"up": "▲", "down": "▼"}
 BENCH_EDIT_S = 0.3  # a move of the bench this soon after its text changed is no wheel step
-MARKS_KEY = "#marks"  # a tour trip's last marks, kept beside its conversation
 STRIP_BUTTON_HTML = ('<a href="%s" style="text-decoration: none; color: var(--foreground); '
                      'font-size: 1.6rem">%s</a>')
 
@@ -92,8 +91,7 @@ class Reader(Geometry):
         # note: non-empty = an answer is on its way (guide coming or thinking); shows [Stop]
         self.status = self.note = ""
         self.trip = None  # the ontology.Trip shown
-        self.informator = self.tour = self.informator_root = None  # see open_tour
-        self.informator_path = self.tour_trip = None
+        self.tour = self.tour_root = self.tour_trip = None  # the trip of trips, see open_tour
         self.walked = set()
         self.bench_width = BENCH_WIDTH
         self.editor = None
@@ -144,8 +142,8 @@ class Reader(Geometry):
         self.strip_header.settings().set("gutter", False)  # ▲ in a scroll bar's width
         self.strip_header.settings().set("margin", 0)
         bench_font(self.chat)  # after the headers, which keep the font of code
-        self.map_view = subl_vetting.make_tool(self.window, "Map")
-        self.tour_view = subl_vetting.make_tool(self.window, "Tour")
+        self.map_view = subl_vetting.make_tool(self.window, "Sights")
+        self.tour_view = subl_vetting.make_tool(self.window, "Trips")
         self.answers_view = subl_vetting.make_tool(self.window, "Answers")
         self.perm_view = subl_vetting.make_tool(self.window, "Permissions")
         self.adventures_view = subl_vetting.make_tool(self.window, "Adventures")
@@ -155,7 +153,7 @@ class Reader(Geometry):
         for view in self.tools().values():
             subl_vetting.set_panning(view, self.pan)
         self.chat.settings().set("scroll_past_end", self.pan)
-        self.tool = "Map"  # the Tools pane's tab shown
+        self.tool = "Sights"  # the Tools pane's tab shown
         self.below_header = subl_chat.make_header(self.window, self.chat, "Tools")
         match_font(self.below_header, self.chat_header)  # the headers' font, not the bench's
         self.below_header.settings().set("gutter", False)  # the tabs from the pane's left edge
@@ -836,8 +834,8 @@ class Reader(Geometry):
         if self.record is not None:
             return "%s %d" % (word("adventure_title"), self.record["n"])
         ids = [trip.id for trip in self.tour] if self.tour is not None else []
-        if self.tour_trip in ids:
-            return "%s %d" % (word("trip_title"), ids.index(self.tour_trip) + 1)
+        if self.tour_trip is not None and self.tour_trip.id in ids:
+            return "%s %d" % (word("trip_title"), ids.index(self.tour_trip.id) + 1)
         return word("trip_title")
 
     def toggle_focus(self, view):
@@ -921,7 +919,7 @@ class Reader(Geometry):
     # Tools
 
     def tools(self):
-        return {"Map": self.map_view, "Tour": self.tour_view, "Answers": self.answers_view,
+        return {"Sights": self.map_view, "Trips": self.tour_view, "Answers": self.answers_view,
                 "Adventures": self.adventures_view, "Permissions": self.perm_view}
 
     def tool_view(self):
@@ -999,21 +997,15 @@ class Reader(Geometry):
         self.show_headers()
         self.select_tool(self.tool)  # lays out again, draws the tools at their new place
 
-    # An informator and its tour (Jakub)
+    # A trip of trips, its trips listed in the Trips tab (Jakub)
 
-    def open_tour(self, path, tour=None):
-        """The informator in path and a tour of it, written by hand in the file tour or else
-        all its trips in reading order, in the Tour tab; the first trip not walked yet shown."""
-        self.informator = ontology.informator_from(read_json(path), lambda file: read_json(
-            os.path.join(os.path.dirname(path), file)))
-        self.informator_root, self.informator_path = repo_root(path), path
-        self.informator.transcripts = read_transcripts(path)
-        self.tour = ontology.tour_from(read_json(tour), self.informator) if tour \
-            else ontology.tour(self.informator)
-        if not tour:
-            self.tour.name = "%s: %s" % (self.informator.name, word("all_trips"))
-        self.walked = subl_vetting.read_walked(self.informator.id)
-        self.tool = "Tour"
+    def open_tour(self, path):
+        """The trip of trips in path, its trips in the Trips tab; the first not walked yet
+        shown."""
+        self.tour = ontology.load(path, read_json)
+        self.tour_root = repo_root(path)
+        self.walked = subl_vetting.read_walked(self.tour.id)
+        self.tool = "Trips"
         first = next((t for t in self.tour if t.id not in self.walked), self.tour.members[0])
         self.tour_link("open:" + first.id)
 
@@ -1027,16 +1019,16 @@ class Reader(Geometry):
             return
         if what == "open":
             self.leave()
-            transcripts = self.informator.transcripts
-            trip = self.informator.member(key)
-            entry = self.history.visit(trip, self.informator_root, transcripts.get(key, ""))
-            if not transcripts.get(key):  # a first visit: its story begins the conversation
+            trip = self.tour.find(key)
+            kept = read_transcript(trip.file)
+            entry = self.history.visit(trip, self.tour_root, kept.get("transcript", ""))
+            if not kept.get("transcript"):  # a first visit: its story begins the conversation
                 self.pending_story = (trip.story, "")
-            entry["tour_trip"], entry["marks"] = key, transcripts.get(key + MARKS_KEY)
+            entry["tour_trip"], entry["marks"] = trip, kept.get("marks")
             self.enter(entry)
         elif what == "tick":
             self.walked ^= {key}
-            subl_vetting.save_walked(self.informator.id, self.walked)
+            subl_vetting.save_walked(self.tour.id, self.walked)
         self.draw_tour()
 
     # History: each normal trip its own conversation (Jakub, 2026-10-20)
@@ -1085,8 +1077,7 @@ class Reader(Geometry):
         """This new window as the adventure of record, as it was when last closed, with its
         mother's tour in its Tour tab (a click there goes on in the mother's window)."""
         self.mother, self.record = mother, record
-        self.informator, self.tour, self.walked = mother.informator, mother.tour, mother.walked
-        self.informator_root, self.informator_path = mother.informator_root, mother.informator_path
+        self.tour, self.tour_root, self.walked = mother.tour, mother.tour_root, mother.walked
         entry = self.history.visit(record["trip"], record["root"], record["transcript"] or "")
         entry["marks"] = record["marks"]
         if record["transcript"] is None:
@@ -1128,23 +1119,31 @@ class Reader(Geometry):
         self.trip_start = 0  # the conversation is the trip's own, all of it
 
     def keep_transcript(self):
-        """The bench's conversation kept under the tour's trip shown (Jakub), so after Sublime
-        closes it goes on from there. After every message, in a file beside the informator's that
-        git ignores (Jakub: conversations stay out of git)."""
-        if self.informator is None or self.tour_trip is None:
+        """The bench's conversation kept with the trip of trips' trip shown (Jakub), so after
+        Sublime closes it goes on from there, in whichever trip of trips holds it. After every
+        message, in a file beside the trip's that git ignores (Jakub: conversations stay out of
+        git)."""
+        trip = self.tour_trip
+        if trip is None or trip.file is None:
             return
-        self.informator.transcripts[self.tour_trip] = subl_chat.transcript(self.chat)
+        kept = read_transcript(trip.file)
+        kept["transcript"] = subl_chat.transcript(self.chat)
         if self.ready:
-            self.informator.transcripts[self.tour_trip + MARKS_KEY] = self.kept_marks()
-        with open(transcripts_path(self.informator_path), "w", encoding="utf-8") as f:
-            json.dump(self.informator.transcripts, f, indent=1, ensure_ascii=False)
+            kept["marks"] = self.kept_marks()
+        with open(transcripts_path(trip.file), "w", encoding="utf-8") as f:
+            json.dump(kept, f, indent=1, ensure_ascii=False)
 
     def kept_marks(self):
         """Every answer's marks, frames and labels, with the text of every marked line, so they
-        come back only while the code is the same (Jakub)."""
-        texts = {}
+        come back only while the code is the same (Jakub). An answer kept over other sights (the
+        trip's file written again since) keeps the lines' text it had."""
+        texts = dict(self.kept_lines)
         for answer in self.answers:
-            for m in marks.resolve_marks(self.sights, answer["marks"]):
+            try:
+                resolved = marks.resolve_marks(self.sights, answer["marks"])
+            except ValueError:
+                continue
+            for m in resolved:
                 texts["%d:%d" % (m["sight"], m["line"])] = self.line_text(m["sight"], m["line"])
         return {"answers": self.answers, "shown": self.shown_answer, "lines": texts,
                 "questions": self.links.kept_questions(), "links": self.links.kept_links()}
@@ -1261,14 +1260,15 @@ class Reader(Geometry):
             ids = [trip.id for trip in self.tour]
             source = tourmap.tour_dot(
                 [(trip.name, [self.tour_sight(s) for s in trip]) for trip in self.tour],
-                tourmap.cross_arrows(self.informator.transitions, ids, [len(t) for t in self.tour]),
+                tourmap.cross_arrows(self.tour.transitions, list(range(len(ids))),
+                                     [len(t) for t in self.tour]),
                 map_style()[:4])
             subl_vetting.draw_tour_map(self.tour_view, source, ids, self.tour_link)
 
     def tour_sight(self, sight):
         """A sight on the tour map: (file:function, its lines, its file's hue as on the Map),
         read from its file."""
-        path = os.path.join(self.informator_root, sight.file)
+        path = os.path.join(self.tour_root, sight.file)
         try:
             with open(path, encoding="utf-8") as f:
                 lines = f.read().split("\n")
@@ -1502,14 +1502,15 @@ def kept_frame(frame):
         if len(frame) > 3 else frame
 
 
-def transcripts_path(informator_path):
-    """sightwalk.json's conversations: sightwalk.transcripts.json, ignored by git."""
-    return os.path.splitext(informator_path)[0] + ".transcripts.json"
+def transcripts_path(trip_path):
+    """a.sightwalk-trip's conversation: a.transcripts.json, ignored by git."""
+    return os.path.splitext(trip_path)[0] + ".transcripts.json"
 
 
-def read_transcripts(informator_path):
+def read_transcript(trip_path):
+    """{"transcript": what was said, "marks": the last answers' marks}, or {}."""
     try:
-        with open(transcripts_path(informator_path), encoding="utf-8") as f:
+        with open(transcripts_path(trip_path), encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError):
         return {}

@@ -1,0 +1,42 @@
+{
+ "name": "Driving a trip from the terminal",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Tests without mouse or keys, in the guide's notation: sight_walk_fill sets the draft, whose <here> tags become links, sight_walk_select selects places, (>) the draft, and sight_walk_send_draft sends it.",
+ "sights": [
+  "sw/subl_commands.py:123-140",
+  "sw/marks.py:348-366",
+  "sw/subl_commands.py:170-182",
+  "sw/marks.py:332-345",
+  "sw/subl_commands.py:147-158",
+  "sw/subl_commands.py:185-192",
+  "sw/subl_commands.py:164-167"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 127],
+   "to": [1, 348]
+  },
+  {
+   "type": "calls",
+   "from": [0, 138],
+   "to": [2, 170]
+  },
+  {
+   "type": "calls",
+   "from": [2, 172],
+   "to": [3, 332]
+  },
+  {
+   "type": "calls",
+   "from": [4, 153],
+   "to": [2, 170]
+  },
+  {
+   "type": "calls",
+   "from": [4, 158],
+   "to": [5, 185]
+  }
+ ]
+}

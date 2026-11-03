@@ -1,0 +1,93 @@
+{
+ "name": "Plugin start and stop",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Sublime loads the plugin, which starts its MCP server; a new port restarts it; on unload, trips close and the server stops.",
+ "sights": [
+  "sight_walk.py:44-51",
+  "sw/subl_mcp_http.py:161-166",
+  "sw/subl_executor.py:275-284",
+  "sw/subl_mcp_http.py:130-134",
+  "sw/subl_mcp_http.py:145-151",
+  "sw/subl_mcp_http.py:137-142",
+  "sight_walk.py:61-67",
+  "sw/subl_scrollbars.py:13-25",
+  "sw/state.py:45-52",
+  "sw/subl_mcp_http.py:169-171",
+  "sw/subl_setup.py:55-56",
+  "sw/subl_setup.py:58-59",
+  "sw/subl_mcp_http.py:154-158"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 45],
+   "to": [1, 161]
+  },
+  {
+   "type": "calls",
+   "from": [1, 163],
+   "to": [4, 145]
+  },
+  {
+   "type": "calls",
+   "from": [1, 164],
+   "to": [2, 275]
+  },
+  {
+   "type": "calls",
+   "from": [1, 166],
+   "to": [3, 130]
+  },
+  {
+   "type": "calls",
+   "from": [4, 148],
+   "to": [2, 275]
+  },
+  {
+   "type": "calls",
+   "from": [4, 150],
+   "to": [5, 137]
+  },
+  {
+   "type": "calls",
+   "from": [4, 151],
+   "to": [3, 130]
+  },
+  {
+   "type": "calls",
+   "from": [6, 63],
+   "to": [7, 13]
+  },
+  {
+   "type": "calls",
+   "from": [6, 65],
+   "to": [8, 45]
+  },
+  {
+   "type": "calls",
+   "from": [6, 67],
+   "to": [9, 169]
+  },
+  {
+   "type": "calls",
+   "from": [9, 171],
+   "to": [5, 137]
+  },
+  {
+   "type": "calls",
+   "from": [10, 56],
+   "to": [5, 137]
+  },
+  {
+   "type": "calls",
+   "from": [12, 156],
+   "to": [2, 275]
+  },
+  {
+   "type": "calls",
+   "from": [12, 158],
+   "to": [3, 130]
+  }
+ ]
+}

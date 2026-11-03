@@ -56,10 +56,11 @@ Wycieczka bywa jednego z trzech rodzajów:
 - **porównanie**: fragmenty obok siebie, np. dwie implementacje albo kod przed zmianą i po niej;
 - **przegląd**: wszystkie miejsca dotyczące jednej rzeczy, np. każda obsługa jednego błędu.
 
-Wycieczki można zapisać, połączyć w **informator** (sieć wycieczek obejmujących cały kod
-programu, z przejściami między nimi) i wybrać się na wybrane z nich w ustalonej
-kolejności, czyli odbyć **turnus**. Tak opisany jest kod samej wtyczki: [docs/trips.md](docs/trips.md) dzieli go na pełen
-turnus 43 wycieczek, a każdą funkcję umieszcza w co najmniej jednej.
+Wycieczki zapisuje się w plikach `*.sightwalk-trip`, a wycieczka może zamiast widoków składać
+się z wycieczek, na dowolnej głębokości: to **wycieczka z wycieczek**, odbywana w swojej
+kolejności, z przejściami między wycieczkami. Tak opisany jest kod samej wtyczki:
+[docs/trips.md](docs/trips.md) dzieli go na wycieczkę z 73 wycieczek, a każdą funkcję umieszcza w
+co najmniej jednej.
 
 ## Spacer po interfejsie
 
@@ -121,20 +122,20 @@ trzeba zrozumieć najpierw), `comparable`. Mapa pokazuje dokładnie to, co zadek
 niczego nie zgaduje. Gdy rysunek jest zły, zła jest relacja przewodnika, a to już samo w sobie
 jest znaleziskiem.
 
-### Turnusy
+### Wycieczki z wycieczek
 
 ![Mapa turnusu rozłożona na okno: wycieczki jako kolumny widoków w barwach ich plików, przejścia
 między wycieczkami jako strzałki, legenda w prawym górnym rogu](docs/images/tour-map.jpg)
 
-**SightWalk: Open Tour** wylicza turnusy znalezione w otwartych folderach. Zakładka Turnus
-pokazuje wycieczki po kolei, w nagłówku „Wycieczka 4 · …”, a przebytą wycieczkę odhaczasz sam.
+**SightWalk: Open Trip** wylicza wycieczki z wycieczek znalezione w otwartych folderach. Zakładka
+Wycieczki pokazuje ich wycieczki po kolei, w nagłówku „Wycieczka 4 · …”, a przebytą wycieczkę odhaczasz sam.
 Każda wycieczka pamięta swoją rozmowę i znaczniki przewodnika, więc spacer trwa dalej tam, gdzie
 się urwał.
 
-Pod listą stoi **mapa turnusu**, tym dla turnusu, czym Mapa dla wycieczki: drogowskaz głównych i
+Pod listą stoi ich **mapa**, tym dla wycieczki z wycieczek, czym mapa w zakładce Widoki dla wycieczki: drogowskaz głównych i
 tajnych przejść między wycieczkami. Każda wycieczka to kolumna jej widoków, nazwanych
 plik:funkcja w barwie swojego pliku, a strzałki między wycieczkami to `leads_to` i `unblocks`
-autora, więc da się wyczytać inną kolejność niż turnusu i zobaczyć z lotu ptaka, co umiesz,
+autora, więc da się wyczytać inną kolejność niż autora i zobaczyć z lotu ptaka, co umiesz,
 czego nie, a co chcesz teraz umieć. Kliknięcie widoku otwiera jego wycieczkę. Wycieczki są
 krótkie, około pięciu kroków, a każdy krok może rozwinąć przygoda. `[⤢]` w nagłówku Narzędzi
 rozkłada dowolną zakładkę na prawie całe okno; `[⤢]` jeszcze raz albo `Esc` ją przywraca.
@@ -188,7 +189,7 @@ Przewodnik ──MCP przez HTTP──▶ subl_mcp_http ──▶ validator (czys
   `ontology`, `callmap`, `validator`, `manual`, `permissions`…) trzymają logikę i są testowane
   zwykłym Pythonem. Moduły z przedrostkiem `subl_` robią tylko to, czego trzeba od edytora, więc
   przeniesienie do innego edytora zaczyna się od tego samego rdzenia.
-- **Ontologia zamiast doraźnych list.** Widoki, wycieczki, informatory i turnusy to jedna
+- **Ontologia zamiast doraźnych list.** Widoki i wycieczki z widoków albo z wycieczek to jedna
   hierarchia kolekcji z typowanymi przejściami między miejscami (`sw/ontology.py`); pliki
   wycieczek to jej postać w JSON.
 - **Sprawdzana sobą.** Funkcje mają około 25 linii, żeby każda mieściła się w jednym widoku.
@@ -270,7 +271,7 @@ Wymagania: macOS, Linux albo Windows; [Sublime Text 4](https://www.sublimetext.c
 | `tests/` | testy jednostkowe czystych modułów (`python3 -m unittest discover tests`) |
 | `tools/poke.py` | steruje wtyczką przez MCP bez agenta |
 | `tools/trips.py` | zapisuje kod wtyczki jako wycieczki w `docs/` |
-| `docs/` | wycieczki, informator i turnusy samej wtyczki; testowanie; uprawnienia |
+| `docs/` | wycieczki samej wtyczki (`docs/trips/*.sightwalk-trip`); testowanie; uprawnienia |
 | `DECISIONS.md` | decyzje projektowe, powody i stan |
 | `CLAUDE.md` | jak projektant i AI pracują nad tym repozytorium |
 

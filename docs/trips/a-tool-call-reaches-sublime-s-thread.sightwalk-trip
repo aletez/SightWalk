@@ -1,0 +1,45 @@
+{
+ "name": "A tool call reaches Sublime's thread",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(a):25\">A tool call</here> arrives on the server's thread, but only Sublime's main thread may touch views. Say and state <calls at=\"(a):25 (c):245\">wait for the reader to be ready</calls>; then <calls at=\"(a):25 (d):216\">the call is executed</calls>: <calls at=\"(d):216 (e):226\">its facts gathered and its work done on the main thread</calls>, the answer <here at=\"(b):40\">wrapped as MCP content</here>.",
+ "sights": [
+  "sw/subl_mcp_http.py:25-37",
+  "sw/subl_mcp_http.py:40-49",
+  "sw/subl_executor.py:245-253",
+  "sw/subl_executor.py:216-223",
+  "sw/subl_executor.py:226-242"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 33],
+   "to": [2, 245]
+  },
+  {
+   "type": "calls",
+   "from": [0, 37],
+   "to": [3, 216]
+  },
+  {
+   "type": "calls",
+   "from": [1, 42],
+   "to": [0, 25]
+  },
+  {
+   "type": "calls",
+   "from": [2, 250],
+   "to": [4, 226]
+  },
+  {
+   "type": "calls",
+   "from": [3, 219],
+   "to": [4, 226]
+  },
+  {
+   "type": "calls",
+   "from": [3, 223],
+   "to": [4, 226]
+  }
+ ]
+}

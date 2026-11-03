@@ -1,0 +1,30 @@
+{
+ "name": "ctrl+tab",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The focus round the sights on screen, top to bottom, ctrl+shift+tab the other way.",
+ "sights": [
+  "sw/subl_commands.py:107-110",
+  "sw/subl_commands.py:302-314",
+  "sw/subl_reader.py:860-877",
+  "sw/plan.py:104-108",
+  "sw/plan.py:111-118"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 110],
+   "to": [2, 860]
+  },
+  {
+   "type": "calls",
+   "from": [2, 866],
+   "to": [4, 111]
+  },
+  {
+   "type": "calls",
+   "from": [2, 866],
+   "to": [3, 104]
+  }
+ ]
+}

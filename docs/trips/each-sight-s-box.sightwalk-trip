@@ -1,0 +1,20 @@
+{
+ "name": "Each sight's box",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "A box's hue, drawn once for the whole tour so neighbours differ, its height hinting at its lines, and the list of trips the map stands under.",
+ "sights": [
+  "sw/tourmap.py:17-19",
+  "sw/tourmap.py:13-14",
+  "sw/subl_vetting.py:213-216",
+  "sw/subl_vetting.py:219-230",
+  "sw/subl_vetting.py:233-238"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [3, 223],
+   "to": [4, 233]
+  }
+ ]
+}

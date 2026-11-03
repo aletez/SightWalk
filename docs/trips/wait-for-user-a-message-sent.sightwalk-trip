@@ -1,0 +1,30 @@
+{
+ "name": "`wait_for_user`: a message sent",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(a):48\">Enter</here> <calls at=\"(a):48 (b):210\">turns the draft into a message</calls> on the bench and <calls at=\"(a):48 (c):33\">sends it</calls> with what the user sees, to <here at=\"(d):37\">the trip's reader</here>'s inbox, where <here at=\"(e):256\">wait_for_user</here> picks it up.",
+ "sights": [
+  "sw/subl_commands.py:48-55",
+  "sw/subl_chat.py:210-223",
+  "sw/subl_commands.py:33-42",
+  "sw/state.py:37-38",
+  "sw/subl_executor.py:256-270"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 49],
+   "to": [3, 37]
+  },
+  {
+   "type": "calls",
+   "from": [0, 54],
+   "to": [1, 210]
+  },
+  {
+   "type": "calls",
+   "from": [0, 55],
+   "to": [2, 33]
+  }
+ ]
+}

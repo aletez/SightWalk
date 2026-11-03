@@ -1,0 +1,56 @@
+{
+ "name": "primary+g",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "In a trip: from the sights to the bench and back. Elsewhere: to the open trip, or a new trip with no sights, the repository's files in their place.",
+ "sights": [
+  "sw/subl_commands.py:516-527",
+  "sw/subl_reader.py:841-851",
+  "sw/subl_commands.py:529-534",
+  "sw/subl_reader.py:190-194",
+  "sw/subl_reader.py:196-216",
+  "sw/subl_reader.py:218-223",
+  "sw/subl_commands.py:337-341",
+  "sw/subl_commands.py:299-300",
+  "sw/subl_reader.py:225-233",
+  "sw/subl_executor.py:112-124",
+  "sw/subl_views.py:128-139"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 519],
+   "to": [1, 841]
+  },
+  {
+   "type": "calls",
+   "from": [0, 526],
+   "to": [2, 529]
+  },
+  {
+   "type": "calls",
+   "from": [0, 526],
+   "to": [3, 190]
+  },
+  {
+   "type": "calls",
+   "from": [3, 193],
+   "to": [10, 128]
+  },
+  {
+   "type": "calls",
+   "from": [3, 194],
+   "to": [4, 196]
+  },
+  {
+   "type": "calls",
+   "from": [6, 341],
+   "to": [8, 225]
+  },
+  {
+   "type": "calls",
+   "from": [7, 300],
+   "to": [6, 337]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 import unittest
 
-from sw.ontology import (Tour, dumps, tour_data, tour_from, Informator, Sight, Transition, Trip, tour, informator_data,
-                         informator_from, slug, trip_data, trip_from)
+from sw.ontology import (EXTENSION, Sight, Transition, Trip, dumps, load, ordered, slug, trip_data,
+                         trip_from)
 
 
 def two_sights():
@@ -88,71 +88,71 @@ class TripTest(unittest.TestCase):
         self.assertEqual(list(Trip("t", sights)), sights)
 
 
-class InformatorTest(unittest.TestCase):
-    def informator(self, transitions=()):
-        first = Trip("First", two_sights())
-        second = Trip("Second", [Sight.parse("sw/c.py:1-30")])
-        return Informator("SightWalk", [first, second], transitions, commit="abc123")
-
-    def test_places_go_through_trips(self):
-        informator = self.informator()
-        for place in [(), ("first",), ("first", 1), ("second", 0, 30)]:
-            self.assertTrue(informator.has_place(place), place)
-        for place in [("third",), ("first", 2), ("second", 0, 31), (0,)]:
-            self.assertFalse(informator.has_place(place), place)
-
-    def test_transitions_between_trips_and_own_trip(self):
-        leads = Transition("leads_to", ("first", 1, 9), ("second", 0, 1))
-        own = Transition("own_trip", ("first", 0, 10), ("second",))
-        informator = self.informator([leads, own])
-        self.assertEqual(informator.transitions, [leads, own])
-        self.assertEqual(informator.commit, "abc123")
-
-    def test_refuses_a_place_outside(self):
-        with self.assertRaises(ValueError):
-            self.informator([Transition("calls", ("first", 0, 12), ("third", 0, 1))])
-
-
-class TourTest(unittest.TestCase):
-    def test_trips_of_its_informator_in_order(self):
-        first, second = Trip("First", two_sights()), Trip("Second", two_sights())
-        informator = Informator("SightWalk", [first, second])
-        tour = Tour(informator, [second, first])
-        self.assertEqual(list(tour), [second, first])
-        self.assertEqual(tour.types, ("leads_to",))  # as given to Tour
-
-    def test_refuses_a_stray_trip(self):
-        informator = Informator("SightWalk", [Trip("First", two_sights())])
-        with self.assertRaises(ValueError):
-            Tour(informator, [Trip("Other", two_sights())])
-
-
 def trips(*names):
     return [Trip(name, two_sights()) for name in names]
 
 
-class TourOrderTest(unittest.TestCase):
+class TripOfTripsTest(unittest.TestCase):
+    def parent(self, transitions=()):
+        first = Trip("First", two_sights())
+        second = Trip("Second", [Sight.parse("sw/c.py:1-30")])
+        return Trip("SightWalk", [first, second], transitions, commit="abc123")
+
+    def test_places_go_through_trips(self):
+        parent = self.parent()
+        self.assertTrue(parent.of_trips)
+        for place in [(), (0,), (0, 1), (1, 0, 30)]:
+            self.assertTrue(parent.has_place(place), place)
+        for place in [(2,), (0, 2), (1, 0, 31), ("first",)]:
+            self.assertFalse(parent.has_place(place), place)
+        self.assertEqual(parent.place_problem((2,)), "trip 2 is not in the trip (trips 0 to 1)")
+
+    def test_transitions_between_trips_and_own_trip(self):
+        leads = Transition("leads_to", (0, 1, 9), (1, 0, 1))
+        own = Transition("own_trip", (0, 0, 10), (1,))
+        parent = self.parent([leads, own])
+        self.assertEqual(parent.transitions, [leads, own])
+        self.assertEqual(parent.find("second"), parent.members[1])
+
+    def test_own_trip_only_in_a_trip_of_trips(self):
+        with self.assertRaises(ValueError):
+            Trip("t", two_sights(), [Transition("own_trip", (0, 10), ())])
+
+    def test_refuses_a_place_outside(self):
+        with self.assertRaises(ValueError):
+            self.parent([Transition("calls", (0, 0, 12), (2, 0, 1))])
+
+    def test_nests_deeper(self):
+        top = Trip("Top", [self.parent(), Trip("Other", trips("A"))])
+        self.assertTrue(top.has_place((0, 1, 0, 30)))
+        self.assertFalse(top.has_place((1, 0, 0, 3)))
+
+    def test_never_sights_and_trips_together(self):
+        with self.assertRaises(ValueError):
+            Trip("Mixed", [Sight.parse("sw/a.py:1-2"), Trip("A", two_sights())])
+
+
+class OrderedTest(unittest.TestCase):
     def test_follows_leads_to_from_a_start(self):
-        a, b, c, d = trips("A", "B", "C", "D")
-        informator = Informator("I", [c, a, b, d], [
-            Transition("leads_to", ("a", 1, 9), ("b", 0)),
-            Transition("leads_to", ("b",), ("c",)),
-            Transition("calls", ("d", 0, 12), ("a", 0, 10))])
-        self.assertEqual([t.id for t in tour(informator)], ["a", "b", "c", "d"])
+        c, a, b, d = trips("C", "A", "B", "D")
+        trip = ordered(Trip("I", [c, a, b, d], [
+            Transition("leads_to", (1, 1, 9), (2, 0)),
+            Transition("leads_to", (2,), (0,)),
+            Transition("calls", (3, 0, 12), (1, 0, 10))]))
+        self.assertEqual([t.id for t in trip], ["a", "b", "c", "d"])
+        self.assertIn(Transition("leads_to", (0, 1, 9), (1, 0)), trip.transitions)
+        self.assertIn(Transition("calls", (3, 0, 12), (0, 0, 10)), trip.transitions)
 
     def test_what_is_needed_comes_first(self):
-        a, b, c = trips("A", "B", "C")
-        informator = Informator("I", [a, b, c], [
-            Transition("leads_to", ("a",), ("b",)), Transition("unblocks", ("c",), ("b",))])
-        self.assertEqual([t.id for t in tour(informator)], ["a", "c", "b"])
-        self.assertEqual([t.id for t in tour(informator, ("leads_to",))], ["a", "b", "c"])
+        trip = Trip("I", trips("A", "B", "C"), [
+            Transition("leads_to", (0,), (1,)), Transition("unblocks", (2,), (1,))])
+        self.assertEqual([t.id for t in ordered(trip)], ["a", "c", "b"])
+        self.assertEqual([t.id for t in ordered(trip, ("leads_to",))], ["a", "b", "c"])
 
     def test_other_types_and_cycles(self):
-        a, b = trips("A", "B")
-        informator = Informator("I", [a, b], [Transition("comparable", ("b",), ("a",)),
-                                              Transition("comparable", ("a",), ("b",))])
-        self.assertEqual([t.id for t in tour(informator, ("comparable",))], ["a", "b"])
-        self.assertEqual(tour(informator, ("comparable",)).types, ("comparable",))
+        trip = Trip("I", trips("A", "B"), [Transition("comparable", (1,), (0,)),
+                                           Transition("comparable", (0,), (1,))])
+        self.assertEqual([t.id for t in ordered(trip, ("comparable",))], ["a", "b"])
 
 
 class FilesTest(unittest.TestCase):
@@ -162,44 +162,20 @@ class FilesTest(unittest.TestCase):
         self.assertEqual(trip_data(again), trip_data(trip))
         self.assertEqual(again.transitions, trip.transitions)
 
-    def test_informator_names_trip_files(self):
+    def test_a_trip_of_trips_names_their_files(self):
         a, b = trips("A", "B")
-        informator = Informator("I", [a, b], [Transition("own_trip", ("a", 0, 10), ("b",))], "c2")
-        data = informator_data(informator, {"a": "trips/a.json", "b": "trips/b.json"})
-        self.assertEqual(data["trips"], ["trips/a.json", "trips/b.json"])
-        files = {"trips/a.json": trip_data(a), "trips/b.json": trip_data(b)}
-        again = informator_from(data, files.get)
-        self.assertEqual(informator_data(again, {"a": "trips/a.json", "b": "trips/b.json"}), data)
-
-
-class TranscriptsTest(unittest.TestCase):
-    def test_kept_in_the_informator_file(self):
-        a, = trips("A")
-        informator = Informator("I", [a], transcripts={"a": "U: why?\n\nA: because.\n\n"})
-        data = informator_data(informator, {"a": "a.json"})
-        again = informator_from(data, {"a.json": trip_data(a)}.get)
-        self.assertEqual(again.transcripts, informator.transcripts)
-        self.assertNotIn("transcripts", informator_data(Informator("J", [a]), {"a": "a.json"}))
+        parent = Trip("I", [a, b], [Transition("own_trip", (0, 0, 10), (1,))], "c2")
+        data = trip_data(parent, {"a": "a" + EXTENSION, "b": "b" + EXTENSION})
+        self.assertEqual(data["trips"], ["a.sightwalk-trip", "b.sightwalk-trip"])
+        self.assertNotIn("sights", data)
+        files = {"d/i" + EXTENSION: data, "d/a" + EXTENSION: trip_data(a),
+                 "d/b" + EXTENSION: trip_data(b)}
+        again = load("d/i" + EXTENSION, files.get)
+        self.assertEqual(trip_data(again, {"a": "a" + EXTENSION, "b": "b" + EXTENSION}), data)
+        self.assertEqual((again.file, again.members[1].file), ("d/i" + EXTENSION, "d/b" + EXTENSION))
 
     def test_places_on_one_line(self):
         self.assertIn('"from": [0, 12]', dumps({"from": [0, 12], "sights": ["a.py:1-2"]}))
-
-
-class AuthoredTourTest(unittest.TestCase):
-    def test_round_trip_and_name(self):
-        a, b, c = trips("A", "B", "C")
-        informator = Informator("I", [a, b, c])
-        self.assertEqual(tour(informator).name, "I: All trips")
-        chosen = Tour(informator, [c, a], (), "Talking")
-        data = tour_data(chosen, "../informators/i.json")
-        self.assertEqual(data["trips"], ["c", "a"])
-        again = tour_from(data, informator)
-        self.assertEqual(([t.id for t in again], again.name), (["c", "a"], "Talking"))
-
-    def test_refuses_unknown_trips(self):
-        informator = Informator("I", trips("A"))
-        with self.assertRaises(ValueError):
-            tour_from({"name": "H", "informator": "i.json", "trips": ["a", "z"]}, informator)
 
 
 class WordsTest(unittest.TestCase):

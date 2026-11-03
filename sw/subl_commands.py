@@ -9,6 +9,7 @@ import sublime_plugin
 
 from . import subl_asked, subl_executor, subl_chat, subl_guide, marks, subl_scrollbars, state, subl_tint, subl_vetting
 from .config import SETTINGS_FILE
+from .ontology import EXTENSION
 from .spec import repo_root
 from .words import trips_count, word
 
@@ -400,56 +401,64 @@ class SightWalkCloseTripCommand(sublime_plugin.WindowCommand):
             self.window.run_command("close_window")
 
 
-class SightWalkOpenTourCommand(sublime_plugin.WindowCommand):
-    """Chooses a tour (turnus) and opens it in a trip, the Tour tab listing its trips
-    (Jakub): every informator's trips in reading order, and the tours written by hand
-    (tours/*.json) found in the open folders and repositories."""
+class SightWalkOpenTripCommand(sublime_plugin.WindowCommand):
+    """Chooses a trip of trips found in the open folders and repositories and opens it, the
+    Trips tab listing its trips (Jakub). Trips of sights are left to the guide's open_trip."""
 
-    def run(self, informator=None, tour=None):
-        if informator:  # from the terminal, for tests: subl --command 'sight_walk_open_tour {...}'
-            self.open(informator, tour)
+    def run(self, path=None):
+        if path:  # from the terminal, for tests: subl --command 'sight_walk_open_trip {...}'
+            self.open(path)
             return
         found = tour_choices()
         if not found:
             sublime.error_message(word("no_informators"))
             return
-        self.window.show_quick_panel([[label, trips_count(n)] for label, n, _, _ in found],
-                                     lambda i: i >= 0 and self.open(*found[i][2:]))
+        self.window.show_quick_panel([[label, trips_count(n)] for label, n, _ in found],
+                                     lambda i: i >= 0 and self.open(found[i][2]))
 
-    def open(self, informator, tour):
+    def open(self, path):
         reader = state.current_reader() or subl_executor.new_reader()
-        reader.open_tour(informator, tour)
+        reader.open_tour(path)
         reader.window.bring_to_front()
         subl_scrollbars.reader_focused(True)
 
 
 def tour_choices():
-    """(label, number of trips, informator's file, tour's file or None) for every tour to choose
-    from, each labelled "informator: tour", its number of trips under it (Jakub)."""
+    """(label, number of trips, file) for every trip of trips to choose from, each labelled
+    "SightWalk: project · trip", as the palette's captions name the package first, its number
+    of trips under it (Jakub: the folders are searched at any depth, so a folder above several
+    projects lists them all)."""
     found = []
-    for path in found_files("informators"):
-        found.append((read_name(path) + ": " + word("all_trips"), len(read_field(path, "trips")),
-                      path, None))
-    for path in found_files("tours"):
-        informator = os.path.normpath(os.path.join(os.path.dirname(path),
-                                                   read_field(path, "informator")))
-        # Named after its informator too, like the whole one (Jakub).
-        found.append((read_name(informator) + ": " + read_name(path),
-                      len(read_field(path, "trips")), informator, path))
+    for path in found_files():
+        trips = read_field(path, "trips")
+        if trips:
+            found.append(("SightWalk: " + project(path) + " · " + read_name(path), len(trips), path))
     return found
 
 
-def found_files(folder):
-    """The folder/*.json files in every window's folders and its files' repositories, the kept
-    conversations (*.transcripts.json) left out."""
+def project(path):
+    """The name of the project a file presents: its repository's folder, else the folder above
+    its docs/ and trips/."""
+    root = repo_root(path)
+    if root:
+        return os.path.basename(root)
+    folder = os.path.dirname(path)
+    while os.path.basename(folder) in ("trips", "docs"):
+        folder = os.path.dirname(folder)
+    return os.path.basename(folder)
+
+
+def found_files():
+    """The trip files (*.sightwalk-trip) in every window's folders and its files' repositories,
+    at any depth."""
     places = set()
     for window in sublime.windows():
         places.update(window.folders())
         places.update(repo_root(v.file_name()) for v in window.views() if v.file_name())
     found = set()
     for place in places - {None}:
-        found.update(glob.glob(os.path.join(place, "**", folder, "*.json"), recursive=True))
-    return sorted(f for f in found if not f.endswith(".transcripts.json"))
+        found.update(glob.glob(os.path.join(place, "**", "*" + EXTENSION), recursive=True))
+    return sorted(found)
 
 
 def read_name(path):

@@ -1,0 +1,165 @@
+{
+ "name": "A trip of trips opened",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Open Trip: the trips of trips found in the open folders to choose from, one read from its files, its trips in the Trips tab, a trip opened from it, its conversation kept beside its file, a box ticked by hand.",
+ "sights": [
+  "sw/subl_commands.py:408-417",
+  "sw/subl_commands.py:426-436",
+  "sw/subl_commands.py:451-461",
+  "sw/subl_commands.py:439-448",
+  "sw/subl_commands.py:464-465",
+  "sw/subl_commands.py:468-473",
+  "sw/subl_commands.py:419-423",
+  "sw/words.py:153-160",
+  "sw/subl_reader.py:1002-1010",
+  "sw/subl_reader.py:1514-1516",
+  "sw/ontology.py:269-278",
+  "sw/ontology.py:240-248",
+  "sw/subl_vetting.py:327-334",
+  "sw/subl_reader.py:1012-1032",
+  "sw/subl_reader.py:1121-1134",
+  "sw/subl_reader.py:1136-1144",
+  "sw/subl_reader.py:1146-1148",
+  "sw/subl_reader.py:1150-1162",
+  "sw/subl_reader.py:1493-1497",
+  "sw/subl_reader.py:1500-1502",
+  "sw/subl_reader.py:1505-1511",
+  "sw/subl_chat.py:251-253",
+  "sw/subl_vetting.py:337-346",
+  "sw/subl_reader.py:1251-1261",
+  "sw/subl_vetting.py:203-210"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 410],
+   "to": [6, 419]
+  },
+  {
+   "type": "calls",
+   "from": [0, 412],
+   "to": [1, 426]
+  },
+  {
+   "type": "calls",
+   "from": [0, 416],
+   "to": [7, 153]
+  },
+  {
+   "type": "calls",
+   "from": [0, 417],
+   "to": [6, 419]
+  },
+  {
+   "type": "calls",
+   "from": [1, 432],
+   "to": [2, 451]
+  },
+  {
+   "type": "calls",
+   "from": [1, 433],
+   "to": [5, 468]
+  },
+  {
+   "type": "calls",
+   "from": [1, 435],
+   "to": [3, 439]
+  },
+  {
+   "type": "calls",
+   "from": [1, 435],
+   "to": [4, 464]
+  },
+  {
+   "type": "calls",
+   "from": [4, 465],
+   "to": [5, 468]
+  },
+  {
+   "type": "calls",
+   "from": [6, 421],
+   "to": [8, 1002]
+  },
+  {
+   "type": "calls",
+   "from": [8, 1005],
+   "to": [10, 269]
+  },
+  {
+   "type": "calls",
+   "from": [8, 1005],
+   "to": [9, 1514]
+  },
+  {
+   "type": "calls",
+   "from": [8, 1007],
+   "to": [12, 327]
+  },
+  {
+   "type": "calls",
+   "from": [8, 1010],
+   "to": [13, 1012]
+  },
+  {
+   "type": "calls",
+   "from": [13, 1023],
+   "to": [20, 1505]
+  },
+  {
+   "type": "calls",
+   "from": [13, 1031],
+   "to": [22, 337]
+  },
+  {
+   "type": "calls",
+   "from": [13, 1032],
+   "to": [23, 1251]
+  },
+  {
+   "type": "calls",
+   "from": [14, 1129],
+   "to": [20, 1505]
+  },
+  {
+   "type": "calls",
+   "from": [14, 1132],
+   "to": [15, 1136]
+  },
+  {
+   "type": "calls",
+   "from": [14, 1133],
+   "to": [19, 1500]
+  },
+  {
+   "type": "calls",
+   "from": [15, 1142],
+   "to": [16, 1146]
+  },
+  {
+   "type": "calls",
+   "from": [17, 1156],
+   "to": [18, 1493]
+  },
+  {
+   "type": "calls",
+   "from": [20, 1508],
+   "to": [19, 1500]
+  },
+  {
+   "type": "calls",
+   "from": [23, 1252],
+   "to": [24, 203]
+  },
+  {
+   "type": "calls",
+   "from": [23, 1253],
+   "to": [13, 1012]
+  },
+  {
+   "type": "calls",
+   "from": [23, 1261],
+   "to": [13, 1012]
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "name": "A new reader window",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The window and every view but the sights.",
+ "sights": [
+  "sw/subl_executor.py:36-46",
+  "sw/subl_reader.py:74-107",
+  "sw/subl_reader.py:109-167",
+  "sw/subl_views.py:182-191",
+  "sw/subl_views.py:194-198",
+  "sw/subl_views.py:142-149",
+  "sw/subl_views.py:118-125",
+  "sw/subl_chat.py:79-86",
+  "sw/subl_chat.py:89-99",
+  "sw/subl_chat.py:155-164",
+  "sw/subl_vetting.py:31-38",
+  "sw/state.py:23-26"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 41],
+   "to": [1, 74]
+  },
+  {
+   "type": "calls",
+   "from": [0, 42],
+   "to": [11, 23]
+  },
+  {
+   "type": "calls",
+   "from": [1, 107],
+   "to": [2, 109]
+  },
+  {
+   "type": "calls",
+   "from": [2, 112],
+   "to": [5, 142]
+  },
+  {
+   "type": "calls",
+   "from": [2, 114],
+   "to": [5, 142]
+  },
+  {
+   "type": "calls",
+   "from": [2, 118],
+   "to": [5, 142]
+  },
+  {
+   "type": "calls",
+   "from": [2, 122],
+   "to": [5, 142]
+  },
+  {
+   "type": "calls",
+   "from": [2, 126],
+   "to": [5, 142]
+  },
+  {
+   "type": "calls",
+   "from": [2, 129],
+   "to": [6, 118]
+  },
+  {
+   "type": "calls",
+   "from": [2, 132],
+   "to": [7, 79]
+  },
+  {
+   "type": "calls",
+   "from": [2, 134],
+   "to": [8, 89]
+  },
+  {
+   "type": "calls",
+   "from": [2, 135],
+   "to": [8, 89]
+  },
+  {
+   "type": "calls",
+   "from": [2, 136],
+   "to": [8, 89]
+  },
+  {
+   "type": "calls",
+   "from": [2, 144],
+   "to": [3, 182]
+  },
+  {
+   "type": "calls",
+   "from": [2, 145],
+   "to": [10, 31]
+  },
+  {
+   "type": "calls",
+   "from": [2, 146],
+   "to": [10, 31]
+  },
+  {
+   "type": "calls",
+   "from": [2, 147],
+   "to": [10, 31]
+  },
+  {
+   "type": "calls",
+   "from": [2, 148],
+   "to": [10, 31]
+  },
+  {
+   "type": "calls",
+   "from": [2, 149],
+   "to": [10, 31]
+  },
+  {
+   "type": "calls",
+   "from": [2, 157],
+   "to": [8, 89]
+  },
+  {
+   "type": "calls",
+   "from": [2, 158],
+   "to": [4, 194]
+  },
+  {
+   "type": "calls",
+   "from": [2, 160],
+   "to": [9, 155]
+  },
+  {
+   "type": "calls",
+   "from": [2, 161],
+   "to": [3, 182]
+  },
+  {
+   "type": "calls",
+   "from": [2, 164],
+   "to": [8, 89]
+  },
+  {
+   "type": "calls",
+   "from": [2, 165],
+   "to": [4, 194]
+  },
+  {
+   "type": "calls",
+   "from": [5, 145],
+   "to": [6, 118]
+  },
+  {
+   "type": "calls",
+   "from": [8, 92],
+   "to": [6, 118]
+  },
+  {
+   "type": "calls",
+   "from": [8, 95],
+   "to": [4, 194]
+  },
+  {
+   "type": "calls",
+   "from": [9, 159],
+   "to": [6, 118]
+  },
+  {
+   "type": "calls",
+   "from": [10, 33],
+   "to": [6, 118]
+  }
+ ]
+}

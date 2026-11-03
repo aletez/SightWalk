@@ -1,0 +1,29 @@
+{
+ "name": "Registering the guide",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Before any guide can talk to Sublime, <here at=\"(a):29\">the setup command</here> <calls at=\"(a):29 (b):38\">keeps a secret token</calls> in its own file, and <calls at=\"(a):29 (c):46\">hands the user the one line</calls> that registers SightWalk with Claude Code. <here at=\"(d):18\">Replacing a view's text</here> is the small helper every pane uses to show it.",
+ "sights": [
+  "sw/subl_setup.py:29-35",
+  "sw/subl_setup.py:38-43",
+  "sw/subl_setup.py:46-49",
+  "sw/subl_commands.py:18-25"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 30],
+   "to": [1, 38]
+  },
+  {
+   "type": "calls",
+   "from": [0, 35],
+   "to": [2, 46]
+  },
+  {
+   "type": "calls",
+   "from": [2, 48],
+   "to": [3, 18]
+  }
+ ]
+}

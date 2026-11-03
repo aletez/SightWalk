@@ -1,0 +1,76 @@
+{
+ "name": "The layout",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "From an offset to Sublime's layout: every sight's cells at its place, shifted.",
+ "sights": [
+  "sw/subl_reader.py:546-552",
+  "sw/plan.py:93-101",
+  "sw/subl_geometry.py:64-67",
+  "sw/subl_reader.py:505-517",
+  "sw/subl_geometry.py:95-126",
+  "sw/subl_geometry.py:44-48",
+  "sw/subl_geometry.py:143-154",
+  "sw/subl_geometry.py:139-141",
+  "sw/subl_reader.py:432-439",
+  "sw/subl_views.py:86-113",
+  "sw/subl_views.py:76-83"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 549],
+   "to": [1, 93]
+  },
+  {
+   "type": "calls",
+   "from": [0, 550],
+   "to": [2, 64]
+  },
+  {
+   "type": "calls",
+   "from": [0, 552],
+   "to": [3, 505]
+  },
+  {
+   "type": "calls",
+   "from": [3, 510],
+   "to": [4, 95]
+  },
+  {
+   "type": "calls",
+   "from": [3, 515],
+   "to": [8, 432]
+  },
+  {
+   "type": "calls",
+   "from": [4, 98],
+   "to": [5, 44]
+  },
+  {
+   "type": "calls",
+   "from": [4, 108],
+   "to": [6, 143]
+  },
+  {
+   "type": "calls",
+   "from": [4, 116],
+   "to": [7, 139]
+  },
+  {
+   "type": "calls",
+   "from": [8, 437],
+   "to": [9, 86]
+  },
+  {
+   "type": "calls",
+   "from": [9, 102],
+   "to": [10, 76]
+  },
+  {
+   "type": "calls",
+   "from": [9, 113],
+   "to": [10, 76]
+  }
+ ]
+}

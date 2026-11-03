@@ -1,0 +1,75 @@
+{
+ "name": "The Tools pane's tabs",
+ "kind": "survey",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Map and Scroll: the tab links, and the tab shown in the pane.",
+ "sights": [
+  "sw/subl_reader.py:931-939",
+  "sw/subl_vetting.py:72-88",
+  "sw/subl_vetting.py:65-69",
+  "sw/subl_vetting.py:91-93",
+  "sw/subl_vetting.py:105-120",
+  "sw/subl_commands.py:251-258",
+  "sw/subl_geometry.py:18-20",
+  "sw/subl_commands.py:495-498",
+  "sw/subl_reader.py:988-998",
+  "sw/subl_vetting.py:41-49",
+  "sw/subl_vetting.py:52-54",
+  "sw/subl_reader.py:921-923",
+  "sw/subl_reader.py:925-926",
+  "sw/subl_reader.py:928-929",
+  "sw/subl_reader.py:1306-1318"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 935],
+   "to": [14, 1306]
+  },
+  {
+   "type": "calls",
+   "from": [4, 119],
+   "to": [2, 65]
+  },
+  {
+   "type": "calls",
+   "from": [5, 256],
+   "to": [3, 91]
+  },
+  {
+   "type": "calls",
+   "from": [5, 258],
+   "to": [0, 931]
+  },
+  {
+   "type": "calls",
+   "from": [7, 498],
+   "to": [8, 988]
+  },
+  {
+   "type": "calls",
+   "from": [8, 991],
+   "to": [11, 921]
+  },
+  {
+   "type": "calls",
+   "from": [8, 995],
+   "to": [9, 41]
+  },
+  {
+   "type": "calls",
+   "from": [8, 998],
+   "to": [0, 931]
+  },
+  {
+   "type": "calls",
+   "from": [12, 926],
+   "to": [11, 921]
+  },
+  {
+   "type": "calls",
+   "from": [13, 929],
+   "to": [11, 921]
+  }
+ ]
+}

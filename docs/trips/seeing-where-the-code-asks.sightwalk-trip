@@ -1,0 +1,49 @@
+{
+ "name": "Seeing where the code asks",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The underline and the popup that says where the code asks the question.",
+ "sights": [
+  "sw/subl_asked.py:47-57",
+  "sw/subl_asked.py:73-80",
+  "sw/subl_asked.py:83-84",
+  "sw/subl_commands.py:540-542",
+  "sw/subl_commands.py:544-546",
+  "sw/subl_asked.py:87-92",
+  "sw/subl_asked.py:60-62",
+  "sw/subl_asked.py:65-70",
+  "sw/subl_commands.py:552-553"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 55],
+   "to": [1, 73]
+  },
+  {
+   "type": "calls",
+   "from": [0, 57],
+   "to": [6, 60]
+  },
+  {
+   "type": "calls",
+   "from": [1, 79],
+   "to": [2, 83]
+  },
+  {
+   "type": "calls",
+   "from": [4, 546],
+   "to": [5, 87]
+  },
+  {
+   "type": "calls",
+   "from": [7, 70],
+   "to": [6, 60]
+  },
+  {
+   "type": "calls",
+   "from": [8, 553],
+   "to": [7, 65]
+  }
+ ]
+}

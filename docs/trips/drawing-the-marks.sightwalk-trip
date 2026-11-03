@@ -1,0 +1,65 @@
+{
+ "name": "Drawing the marks",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Icons on screen, eyes for marks off it, outlines on marked lines.",
+ "sights": [
+  "sw/subl_reader.py:703-719",
+  "sw/subl_reader.py:721-726",
+  "sw/marks.py:153-164",
+  "sw/subl_views.py:271-280",
+  "sw/marks.py:120-132",
+  "sw/marks.py:135-150",
+  "sw/subl_views.py:259-268",
+  "sw/subl_reader.py:728-736",
+  "sw/marks.py:71-77",
+  "sw/subl_views.py:286-299"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 706],
+   "to": [1, 721]
+  },
+  {
+   "type": "calls",
+   "from": [0, 709],
+   "to": [4, 120]
+  },
+  {
+   "type": "calls",
+   "from": [0, 711],
+   "to": [5, 135]
+  },
+  {
+   "type": "calls",
+   "from": [0, 714],
+   "to": [6, 259]
+  },
+  {
+   "type": "calls",
+   "from": [0, 718],
+   "to": [6, 259]
+  },
+  {
+   "type": "calls",
+   "from": [1, 723],
+   "to": [2, 153]
+  },
+  {
+   "type": "calls",
+   "from": [1, 725],
+   "to": [3, 271]
+  },
+  {
+   "type": "calls",
+   "from": [7, 733],
+   "to": [8, 71]
+  },
+  {
+   "type": "calls",
+   "from": [7, 735],
+   "to": [9, 286]
+  }
+ ]
+}

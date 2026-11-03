@@ -1,0 +1,91 @@
+{
+ "name": "The ontology: networks",
+ "kind": "survey",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Transitions between places, checked; the trip, of sights or of trips, and its reading order.",
+ "sights": [
+  "sw/ontology.py:94-101",
+  "sw/ontology.py:17-19",
+  "sw/ontology.py:103-108",
+  "sw/ontology.py:110-120",
+  "sw/ontology.py:77-78",
+  "sw/ontology.py:80-81",
+  "sw/ontology.py:83-84",
+  "sw/ontology.py:86-87",
+  "sw/ontology.py:163-170",
+  "sw/ontology.py:176-177",
+  "sw/ontology.py:179-180",
+  "sw/ontology.py:186-191",
+  "sw/ontology.py:172-174",
+  "sw/ontology.py:182-184",
+  "sw/ontology.py:194-213",
+  "sw/ontology.py:216-224"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 96],
+   "to": [1, 17]
+  },
+  {
+   "type": "calls",
+   "from": [0, 98],
+   "to": [3, 110]
+  },
+  {
+   "type": "calls",
+   "from": [2, 105],
+   "to": [3, 110]
+  },
+  {
+   "type": "calls",
+   "from": [5, 81],
+   "to": [7, 86]
+  },
+  {
+   "type": "calls",
+   "from": [6, 84],
+   "to": [7, 86]
+  },
+  {
+   "type": "calls",
+   "from": [8, 170],
+   "to": [0, 94]
+  },
+  {
+   "type": "calls",
+   "from": [9, 177],
+   "to": [12, 173]
+  },
+  {
+   "type": "calls",
+   "from": [10, 180],
+   "to": [12, 173]
+  },
+  {
+   "type": "calls",
+   "from": [11, 189],
+   "to": [8, 163]
+  },
+  {
+   "type": "calls",
+   "from": [11, 190],
+   "to": [3, 110]
+  },
+  {
+   "type": "calls",
+   "from": [14, 208],
+   "to": [15, 216]
+  },
+  {
+   "type": "calls",
+   "from": [14, 211],
+   "to": [8, 163]
+  },
+  {
+   "type": "calls",
+   "from": [14, 212],
+   "to": [4, 77]
+  }
+ ]
+}

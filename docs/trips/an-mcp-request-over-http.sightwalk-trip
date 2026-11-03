@@ -1,0 +1,45 @@
+{
+ "name": "An MCP request over HTTP",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Every word between guide and plugin is <here at=\"(a):102\">a POST</here>. <calls at=\"(a):102 (b):86\">The token is checked</calls> first; then <calls at=\"(a):102 (c):67\">the message is replied to</calls>: <calls at=\"(c):67 (d):52\">initialize, tools/list or a tool call</calls>, and <calls at=\"(a):102 (e):91\">the reply sent</calls> back as JSON.",
+ "sights": [
+  "sw/subl_mcp_http.py:102-115",
+  "sw/subl_mcp_http.py:86-89",
+  "sw/subl_mcp_http.py:67-76",
+  "sw/subl_mcp_http.py:52-64",
+  "sw/subl_mcp_http.py:91-100"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 104],
+   "to": [4, 91]
+  },
+  {
+   "type": "calls",
+   "from": [0, 105],
+   "to": [1, 86]
+  },
+  {
+   "type": "calls",
+   "from": [0, 106],
+   "to": [4, 91]
+  },
+  {
+   "type": "calls",
+   "from": [0, 114],
+   "to": [2, 67]
+  },
+  {
+   "type": "calls",
+   "from": [0, 115],
+   "to": [4, 91]
+  },
+  {
+   "type": "calls",
+   "from": [2, 72],
+   "to": [3, 52]
+  }
+ ]
+}

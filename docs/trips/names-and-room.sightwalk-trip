@@ -1,0 +1,47 @@
+{
+ "name": "Names and room",
+ "kind": "survey",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "How files and sights are named, and how much room the Sights and the bench get.",
+ "sights": [
+  "sw/spec.py:67-73",
+  "sw/spec.py:37-44",
+  "sw/spec.py:26-34",
+  "sw/spec.py:76-81",
+  "sw/subl_geometry.py:12-16",
+  "sw/subl_geometry.py:50-58",
+  "sw/subl_geometry.py:60-62",
+  "sw/subl_geometry.py:69-71",
+  "sw/subl_views.py:207-212",
+  "sw/subl_executor.py:102-104",
+  "sw/subl_reader.py:1412-1417",
+  "sw/subl_reader.py:1394-1396"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 72],
+   "to": [1, 37]
+  },
+  {
+   "type": "calls",
+   "from": [1, 40],
+   "to": [2, 26]
+  },
+  {
+   "type": "calls",
+   "from": [6, 62],
+   "to": [5, 50]
+  },
+  {
+   "type": "calls",
+   "from": [7, 71],
+   "to": [6, 60]
+  },
+  {
+   "type": "calls",
+   "from": [10, 1417],
+   "to": [2, 26]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "name": "Closing the editor",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Esc: Sublime asks about changes, the reader reads back the moved ranges and marks.",
+ "sights": [
+  "sw/subl_commands.py:228-231",
+  "sw/subl_reader.py:780-781",
+  "sw/subl_editor.py:81-92",
+  "sw/subl_editor.py:74-79",
+  "sw/subl_editor.py:67-72",
+  "sw/subl_reader.py:783-797",
+  "sw/subl_reader.py:799-804"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 231],
+   "to": [1, 780]
+  },
+  {
+   "type": "calls",
+   "from": [1, 781],
+   "to": [2, 81]
+  },
+  {
+   "type": "calls",
+   "from": [1, 781],
+   "to": [5, 783]
+  },
+  {
+   "type": "calls",
+   "from": [2, 85],
+   "to": [3, 74]
+  },
+  {
+   "type": "calls",
+   "from": [3, 76],
+   "to": [4, 67]
+  },
+  {
+   "type": "calls",
+   "from": [3, 77],
+   "to": [4, 67]
+  },
+  {
+   "type": "calls",
+   "from": [5, 795],
+   "to": [6, 799]
+  }
+ ]
+}

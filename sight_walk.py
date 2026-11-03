@@ -22,7 +22,7 @@ from .sw.subl_commands import (  # noqa: E402,F401
     SightWalkSelectCommand,
     SightWalkSendDraftCommand,
     SightWalkFillCommand,
-    SightWalkOpenTourCommand,
+    SightWalkOpenTripCommand,
     SightWalkReplaceCommand,
     SightWalkResetSightsCommand,
     SightWalkSendCommand,

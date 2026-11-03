@@ -1,0 +1,77 @@
+{
+ "name": "Endings",
+ "kind": "survey",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The guide is stopped, windows close.",
+ "sights": [
+  "sw/subl_commands.py:504-505",
+  "sw/subl_commands.py:507-508",
+  "sw/subl_guide.py:90-94",
+  "sw/subl_guide.py:78-87",
+  "sw/subl_commands.py:343-350",
+  "sw/subl_commands.py:353-355",
+  "sw/subl_tint.py:300-304",
+  "sw/subl_tint.py:307-336",
+  "sw/subl_tint.py:72-73",
+  "sw/subl_commands.py:302-314",
+  "sw/subl_commands.py:399-401",
+  "sw/subl_commands.py:379-382",
+  "sw/subl_reader.py:892-904",
+  "sw/subl_commands.py:384-386",
+  "sw/state.py:29-34",
+  "sw/subl_executor.py:107-109",
+  "sw/state.py:41-42"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 505],
+   "to": [2, 90]
+  },
+  {
+   "type": "calls",
+   "from": [3, 85],
+   "to": [2, 90]
+  },
+  {
+   "type": "calls",
+   "from": [4, 346],
+   "to": [14, 29]
+  },
+  {
+   "type": "calls",
+   "from": [4, 350],
+   "to": [5, 353]
+  },
+  {
+   "type": "calls",
+   "from": [5, 355],
+   "to": [7, 307]
+  },
+  {
+   "type": "calls",
+   "from": [7, 326],
+   "to": [8, 72]
+  },
+  {
+   "type": "calls",
+   "from": [11, 380],
+   "to": [16, 41]
+  },
+  {
+   "type": "calls",
+   "from": [11, 382],
+   "to": [12, 892]
+  },
+  {
+   "type": "calls",
+   "from": [13, 385],
+   "to": [16, 41]
+  },
+  {
+   "type": "calls",
+   "from": [15, 108],
+   "to": [16, 41]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "name": "One colour scheme for the trips",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "SightWalk: Select Colour Scheme: general, light or dark, only schemes of that kind, previewed live in every trip; the files' hues derived from it again, the other views take it as it is.",
+ "sights": [
+  "sw/subl_commands.py:63-65",
+  "sw/subl_commands.py:67-78",
+  "sw/subl_commands.py:93-96",
+  "sw/subl_tint.py:212-216",
+  "sw/subl_commands.py:99-101",
+  "sw/subl_commands.py:80-82",
+  "sw/subl_tint.py:251-256",
+  "sw/subl_reader.py:319-326",
+  "sw/subl_tint.py:100-110",
+  "sw/subl_tint.py:167-177",
+  "sw/subl_tint.py:185-194",
+  "sw/subl_tint.py:277-279",
+  "sw/subl_tint.py:197-209",
+  "sw/subl_tint.py:180-182",
+  "sw/subl_reader.py:328-335",
+  "sw/subl_tint.py:219-227",
+  "sw/subl_commands.py:84-90"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 65],
+   "to": [1, 67]
+  },
+  {
+   "type": "calls",
+   "from": [1, 72],
+   "to": [2, 93]
+  },
+  {
+   "type": "calls",
+   "from": [1, 73],
+   "to": [3, 212]
+  },
+  {
+   "type": "calls",
+   "from": [1, 77],
+   "to": [16, 84]
+  },
+  {
+   "type": "calls",
+   "from": [1, 77],
+   "to": [4, 99]
+  },
+  {
+   "type": "calls",
+   "from": [1, 78],
+   "to": [5, 80]
+  },
+  {
+   "type": "calls",
+   "from": [3, 215],
+   "to": [10, 185]
+  },
+  {
+   "type": "calls",
+   "from": [3, 216],
+   "to": [13, 180]
+  },
+  {
+   "type": "calls",
+   "from": [5, 82],
+   "to": [6, 251]
+  },
+  {
+   "type": "calls",
+   "from": [6, 256],
+   "to": [7, 319]
+  },
+  {
+   "type": "calls",
+   "from": [7, 326],
+   "to": [14, 328]
+  },
+  {
+   "type": "calls",
+   "from": [7, 326],
+   "to": [15, 219]
+  },
+  {
+   "type": "calls",
+   "from": [9, 171],
+   "to": [10, 185]
+  },
+  {
+   "type": "calls",
+   "from": [9, 174],
+   "to": [13, 180]
+  },
+  {
+   "type": "calls",
+   "from": [9, 176],
+   "to": [13, 180]
+  },
+  {
+   "type": "calls",
+   "from": [10, 194],
+   "to": [12, 197]
+  },
+  {
+   "type": "calls",
+   "from": [15, 222],
+   "to": [8, 100]
+  },
+  {
+   "type": "calls",
+   "from": [16, 90],
+   "to": [6, 251]
+  }
+ ]
+}

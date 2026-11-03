@@ -55,10 +55,10 @@ A trip is one of three kinds:
 - **a comparison**: fragments side by side, e.g. two implementations, or code before and after a change;
 - **a survey**: all the places about one thing, e.g. every handler of one error.
 
-Trips can be saved, joined into an **informator** (a network of trips covering the whole
-program's code, with transitions between them), and chosen ones walked in a set order as a
-**tour**. The plugin's own code is documented this way: [docs/trips.md](docs/trips.md) splits it
-into a full tour of 43 trips, and puts every function in one at least.
+Trips are saved in `*.sightwalk-trip` files, and a trip may hold trips instead of sights, at any
+depth: a **trip of trips**, walked in its order, with transitions between its trips. The
+plugin's own code is documented this way: [docs/trips.md](docs/trips.md) splits it into a trip of
+73 trips, and puts every function in one at least.
 
 ## A walk through the interface
 
@@ -119,19 +119,19 @@ in its class and file, every transition the guide named an arrow, each type draw
 The Map shows exactly what the guide declared and never guesses: when the drawing is wrong,
 the guide's account is wrong, which is itself a finding.
 
-### Tours
+### Trips of trips
 
 ![The tour map laid over the window: trips as columns of their sights in their files' hues,
 the passages between trips as arrows, a legend top right](docs/images/tour-map.jpg)
 
-**SightWalk: Open Tour** lists the tours found in the open folders. The Tour tab shows the trips
-in order, "Trip 4 · …" in the header; you tick a trip as walked yourself. Each trip keeps its own
+**SightWalk: Open Trip** lists the trips of trips found in the open folders. The Trips tab shows
+their trips in order, "Trip 4 · …" in the header; you tick a trip as walked yourself. Each trip keeps its own
 conversation and the guide's marks, so a walk goes on where it stopped.
 
-Under the list stands the **tour map**, what the Map is to a trip: a signpost of the main and
+Under the list stands their **map**, what the Sights tab's map is to a trip: a signpost of the main and
 secret passages between trips. Each trip is a column of its sights, named file:function in
 their file's hue, and the arrows between trips are the author's `leads_to` and `unblocks`, so
-you can read another order than the tour's, and see from above what you know, what you do
+you can read another order than the author's, and see from above what you know, what you do
 not, and what you want to know now. A click on a sight opens its trip. Trips are kept short,
 about five steps, each of which an adventure can open up. `[⤢]` in the Tools header lays any
 tab over almost the whole window; `[⤢]` again or `Esc` brings it back.
@@ -185,7 +185,7 @@ Guide agent ──MCP over HTTP──▶ subl_mcp_http ──▶ validator (pure
   `ontology`, `callmap`, `validator`, `manual`, `permissions`…) hold the logic and are unit
   tested with plain Python. Modules prefixed `subl_` do only what needs the editor, so a port
   to another editor starts from the same core.
-- **An ontology, not ad-hoc lists.** Sights, trips, informators and tours are one hierarchy of
+- **An ontology, not ad-hoc lists.** Sights and trips of sights or of trips are one hierarchy of
   collections with typed transitions between places (`sw/ontology.py`); trip files are its
   JSON form.
 - **Vetted with itself.** Functions are kept to about 25 lines so each fits one sight. The
@@ -266,7 +266,7 @@ Requirements: macOS, Linux or Windows; [Sublime Text 4](https://www.sublimetext.
 | `tests/` | unit tests of the pure modules (`python3 -m unittest discover tests`) |
 | `tools/poke.py` | drives the plugin over MCP without an agent |
 | `tools/trips.py` | writes the plugin's code as trips into `docs/` |
-| `docs/` | trips, the informator and tours of the plugin itself; testing; permissions |
+| `docs/` | the plugin's own trips (`docs/trips/*.sightwalk-trip`); testing; permissions |
 | `DECISIONS.md` | design decisions, reasons and status |
 | `CLAUDE.md` | how the designer and the AI work on this repository |
 

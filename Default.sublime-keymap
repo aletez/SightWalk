@@ -9,10 +9,10 @@
     {"keys": ["primary+w"], "command": "sight_walk_close_editor", "context": [{"key": "setting.sight_walk_editor"}]},
     // In a trip, but not in the editor, saving means nothing: primary+s switches whether the wheel
     // over the bench and the tools moves the column of sights (Jakub).
-    {"keys": ["primary+="], "command": "sight_walk_zoom_map", "args": {"how": "in"}, "context": [{"key": "setting.sight_walk_tool", "operand": "Map"}]},
-    {"keys": ["primary+plus"], "command": "sight_walk_zoom_map", "args": {"how": "in"}, "context": [{"key": "setting.sight_walk_tool", "operand": "Map"}]},
-    {"keys": ["primary+minus"], "command": "sight_walk_zoom_map", "args": {"how": "out"}, "context": [{"key": "setting.sight_walk_tool", "operand": "Map"}]},
-    {"keys": ["primary+0"], "command": "sight_walk_zoom_map", "args": {"how": "fit"}, "context": [{"key": "setting.sight_walk_tool", "operand": "Map"}]},
+    {"keys": ["primary+="], "command": "sight_walk_zoom_map", "args": {"how": "in"}, "context": [{"key": "setting.sight_walk_tool", "operand": "Sights"}]},
+    {"keys": ["primary+plus"], "command": "sight_walk_zoom_map", "args": {"how": "in"}, "context": [{"key": "setting.sight_walk_tool", "operand": "Sights"}]},
+    {"keys": ["primary+minus"], "command": "sight_walk_zoom_map", "args": {"how": "out"}, "context": [{"key": "setting.sight_walk_tool", "operand": "Sights"}]},
+    {"keys": ["primary+0"], "command": "sight_walk_zoom_map", "args": {"how": "fit"}, "context": [{"key": "setting.sight_walk_tool", "operand": "Sights"}]},
     // ctrl+tab and ctrl+shift+tab move the focus round the sights on screen (Jakub).
     {"keys": ["ctrl+tab"], "command": "sight_walk_cycle_sights", "args": {"step": 1}, "context": [{"key": "setting.sight_walk"}]},
     {"keys": ["ctrl+shift+tab"], "command": "sight_walk_cycle_sights", "args": {"step": -1}, "context": [{"key": "setting.sight_walk"}]},

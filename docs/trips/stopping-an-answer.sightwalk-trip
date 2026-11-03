@@ -1,0 +1,23 @@
+{
+ "name": "Stopping an answer",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(a):392\">Esc</here> <calls at=\"(a):392 (b):1398\">stops the answer</calls>: the guide's next call is refused until it waits again, and <calls at=\"(b):1398 (c):1407\">the messages it has not read</calls> are taken back.",
+ "sights": [
+  "sw/subl_commands.py:392-395",
+  "sw/subl_reader.py:1398-1405",
+  "sw/subl_reader.py:1407-1410"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 395],
+   "to": [1, 1398]
+  },
+  {
+   "type": "calls",
+   "from": [1, 1404],
+   "to": [2, 1407]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "name": "`say`: on the bench",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(a):1419\">The reader says it</here>: <calls at=\"(a):1419 (b):198\">the text goes on the bench</calls> <calls at=\"(b):198 (c):29\">by an insert</calls> the guard lets through, and <calls at=\"(a):1419 (d):813\">the headers</calls> and <here at=\"(e):167\">the status line</here> follow the topic.",
+ "sights": [
+  "sw/subl_reader.py:1419-1432",
+  "sw/subl_chat.py:198-207",
+  "sw/subl_commands.py:29-30",
+  "sw/subl_reader.py:813-829",
+  "sw/subl_chat.py:167-176"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 1426],
+   "to": [3, 813]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1427],
+   "to": [1, 198]
+  },
+  {
+   "type": "calls",
+   "from": [1, 206],
+   "to": [2, 29]
+  },
+  {
+   "type": "calls",
+   "from": [3, 819],
+   "to": [4, 167]
+  }
+ ]
+}

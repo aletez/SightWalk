@@ -1,0 +1,69 @@
+{
+ "name": "The bench's answers listed",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The Answers tab: the bench's questions and answers by their first words; a click shows one's icons or places and brings it into the bench, a second click hides them.",
+ "sights": [
+  "sw/subl_reader.py:1211-1213",
+  "sw/subl_reader.py:1194-1209",
+  "sw/answers.py:9-19",
+  "sw/subl_reader.py:1175-1185",
+  "sw/subl_vetting.py:397-412",
+  "sw/subl_vetting.py:415-416",
+  "sw/subl_reader.py:1215-1231",
+  "sw/subl_reader.py:1187-1190",
+  "sw/subl_reader.py:1233-1238"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 1212],
+   "to": [1, 1194]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1212],
+   "to": [4, 397]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1213],
+   "to": [6, 1215]
+  },
+  {
+   "type": "calls",
+   "from": [1, 1198],
+   "to": [2, 9]
+  },
+  {
+   "type": "calls",
+   "from": [1, 1201],
+   "to": [3, 1175]
+  },
+  {
+   "type": "calls",
+   "from": [4, 406],
+   "to": [5, 415]
+  },
+  {
+   "type": "calls",
+   "from": [6, 1218],
+   "to": [1, 1194]
+  },
+  {
+   "type": "calls",
+   "from": [6, 1224],
+   "to": [7, 1187]
+  },
+  {
+   "type": "calls",
+   "from": [6, 1230],
+   "to": [8, 1233]
+  },
+  {
+   "type": "calls",
+   "from": [6, 1231],
+   "to": [0, 1211]
+  }
+ ]
+}

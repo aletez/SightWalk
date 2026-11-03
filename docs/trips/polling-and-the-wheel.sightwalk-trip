@@ -1,0 +1,87 @@
+{
+ "name": "Polling and the wheel",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The two loops: the gutter measured once, the reader opening at the top; the wheel read and taken over.",
+ "sights": [
+  "sw/subl_reader.py:656-664",
+  "sw/subl_chat.py:226-236",
+  "sw/subl_chat.py:245-248",
+  "sw/subl_chat.py:239-242",
+  "sw/subl_reader.py:666-673",
+  "sw/subl_reader.py:653-654",
+  "sw/subl_reader.py:597-620",
+  "sw/subl_reader.py:622-630",
+  "sw/subl_reader.py:632-635",
+  "sw/subl_reader.py:564-576",
+  "sw/subl_reader.py:578-582",
+  "sw/subl_reader.py:67-70"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 658],
+   "to": [5, 653]
+  },
+  {
+   "type": "calls",
+   "from": [0, 660],
+   "to": [1, 226]
+  },
+  {
+   "type": "calls",
+   "from": [1, 235],
+   "to": [2, 245]
+  },
+  {
+   "type": "calls",
+   "from": [3, 242],
+   "to": [2, 245]
+  },
+  {
+   "type": "calls",
+   "from": [4, 669],
+   "to": [5, 653]
+  },
+  {
+   "type": "calls",
+   "from": [4, 672],
+   "to": [6, 597]
+  },
+  {
+   "type": "calls",
+   "from": [6, 604],
+   "to": [1, 226]
+  },
+  {
+   "type": "calls",
+   "from": [6, 605],
+   "to": [10, 578]
+  },
+  {
+   "type": "calls",
+   "from": [6, 610],
+   "to": [7, 622]
+  },
+  {
+   "type": "calls",
+   "from": [6, 611],
+   "to": [9, 564]
+  },
+  {
+   "type": "calls",
+   "from": [7, 627],
+   "to": [2, 245]
+  },
+  {
+   "type": "calls",
+   "from": [9, 575],
+   "to": [3, 239]
+  },
+  {
+   "type": "calls",
+   "from": [10, 582],
+   "to": [11, 67]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "Settings and the rest of the colours",
+ "kind": "survey",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The agent's view of the settings, and colour helpers.",
+ "sights": [
+  "sw/subl_tint.py:84-86",
+  "sw/subl_tint.py:59-69",
+  "sw/subl_tint.py:113-125",
+  "sw/subl_tint.py:89-93",
+  "sw/subl_tint.py:29-30",
+  "sw/subl_tint.py:288-293"
+ ],
+ "transitions": []
+}

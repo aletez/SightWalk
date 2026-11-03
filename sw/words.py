@@ -1,5 +1,5 @@
 """The words the user reads, in English or Polish (Jakub), by the setting language. The Polish
-names are a metaphor of their own: panorama, widok, wycieczka, mapa, turnus, ławka. Pure, no
+names are a metaphor of their own: panorama, widok, wycieczka, mapa, ławka. Pure, no
 Sublime API: the plugin sets LANGUAGE when the setting changes."""
 
 LANGUAGES = ("en", "pl")
@@ -20,8 +20,8 @@ WORDS = {
     "link_help": ("link the selected words to the selected code",
                   "połącz zaznaczone słowa z zaznaczonym kodem"),
     "tools": ("Tools", "Narzędzia"),
-    "Map": ("Map", "Mapa"),
-    "Tour": ("Tour", "Turnus"),
+    "Sights": ("Sights", "Widoki"),  # tabs: a trip's sights and their map
+    "Trips": ("Trips", "Wycieczki"),  # the trips of the trip above, and their map
     "Permissions": ("Permissions", "Uprawnienia"),
     "Answers": ("Answers", "Odpowiedzi"),
     "Adventures": ("Adventures", "Przygody"),
@@ -104,8 +104,8 @@ WORDS = {
     "new_line": ("new line", "nowa linia"),
     "pan": ("the wheel over the bench and the tools moves the pane under it or the column of sights",
             "kółko nad ławką i narzędziami przesuwa panel pod spodem lub panoramę widoków"),
-    "no_tour": ("No tour is open: <i>SightWalk: Open Tour</i> in the command palette.",
-                "Żaden turnus nie jest otwarty: <i>SightWalk: Open Tour</i> w palecie poleceń."),
+    "no_tour": ("No trip of trips is open: <i>SightWalk: Open Trip</i> in the command palette.",
+                "Żadna wycieczka z wycieczek nie jest otwarta: <i>SightWalk: Open Trip</i> w palecie poleceń."),
     "no_dot": ("The map needs Graphviz: <code>brew install graphviz</code>, or set "
                "<code>dot_path</code> in Preferences: SightWalk Settings.",
                "Mapa potrzebuje Graphviza: <code>brew install graphviz</code> albo ustaw "
@@ -124,8 +124,8 @@ WORDS = {
     "asked": ("The code asks this elsewhere:", "Kod pyta o to gdzie indziej:"),
     "close_trip": ("Close the trip's window?", "Zamknąć okno wycieczki?"),
     "close": ("Close", "Zamknij"),
-    "no_informators": ("SightWalk found no informators/*.json in the open folders.",
-                       "SightWalk nie znalazł informators/*.json w otwartych folderach."),
+    "no_informators": ("SightWalk found no trip of trips (*.sightwalk-trip) in the open folders.",
+                       "SightWalk nie znalazł wycieczki z wycieczek (*.sightwalk-trip) w otwartych folderach."),
     "no_claude": ('SightWalk could not find Claude Code. Set "claude_path" in Preferences: '
                   "SightWalk Settings, or start claude yourself.",
                   "SightWalk nie znalazł Claude Code. Ustaw \"claude_path\" w Preferences: "

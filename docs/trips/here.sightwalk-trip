@@ -1,0 +1,17 @@
+{
+ "name": "Here",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The caret or a selection in a sight becomes here.",
+ "sights": [
+  "sw/subl_commands.py:316-326",
+  "sw/subl_reader.py:853-858"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 326],
+   "to": [1, 853]
+  }
+ ]
+}

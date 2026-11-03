@@ -1,0 +1,30 @@
+{
+ "name": "`show`: the files and functions",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Before judging show, the executor <here at=\"(a):157\">gathers facts</here>: <calls at=\"(a):157 (b):174\">every sight's file</calls>, <calls at=\"(b):174 (c):31\">its lines</calls>, and <calls at=\"(a):157 (d):186\">the functions inside each range</calls>. <here at=\"(e):73\">Missing files and short ones</here> are refused together, so the guide fixes them at once.",
+ "sights": [
+  "sw/subl_executor.py:157-171",
+  "sw/subl_executor.py:174-183",
+  "sw/subl_executor.py:31-33",
+  "sw/subl_executor.py:186-197",
+  "sw/validator.py:73-86"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 165],
+   "to": [1, 174]
+  },
+  {
+   "type": "calls",
+   "from": [0, 166],
+   "to": [3, 186]
+  },
+  {
+   "type": "calls",
+   "from": [1, 182],
+   "to": [2, 31]
+  }
+ ]
+}

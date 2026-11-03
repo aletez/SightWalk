@@ -1,0 +1,29 @@
+{
+ "name": "What a message carries",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "A message is more than words: <here at=\"(a):1469\">the context</here> adds <calls at=\"(a):1469 (c):121\">the sights on screen</calls>, where the caret is, <calls at=\"(a):1469 (b):327\">the selected text</calls>, and <here at=\"(d):806\">the ranges the user's edits moved</here>.",
+ "sights": [
+  "sw/subl_reader.py:1469-1490",
+  "sw/subl_views.py:327-331",
+  "sw/plan.py:121-124",
+  "sw/subl_reader.py:806-809"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 1475],
+   "to": [2, 121]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1488],
+   "to": [1, 327]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1489],
+   "to": [1, 327]
+  }
+ ]
+}

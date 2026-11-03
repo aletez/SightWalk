@@ -1,0 +1,12 @@
+{
+ "name": "The other HTTP verbs",
+ "kind": "survey",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The protocol allows <here at=\"(a):117\">a stream</here> and <here at=\"(b):120\">ending a session</here>; SightWalk needs neither and says so. <here at=\"(c):126\">The log</here> stays quiet, so Sublime's console does not fill with requests.",
+ "sights": [
+  "sw/subl_mcp_http.py:117-118",
+  "sw/subl_mcp_http.py:120-124",
+  "sw/subl_mcp_http.py:126-127"
+ ],
+ "transitions": []
+}

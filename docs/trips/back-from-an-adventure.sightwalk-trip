@@ -1,0 +1,24 @@
+{
+ "name": "Back from an adventure",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Its window closing keeps its conversation in its record; the Adventures tab opens it again.",
+ "sights": [
+  "sw/subl_reader.py:1087-1093",
+  "sw/subl_reader.py:1095-1096",
+  "sw/subl_vetting.py:351-359",
+  "sw/subl_reader.py:1098-1105"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [1, 1096],
+   "to": [3, 1098]
+  },
+  {
+   "type": "calls",
+   "from": [1, 1096],
+   "to": [2, 351]
+  }
+ ]
+}

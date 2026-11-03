@@ -1,0 +1,47 @@
+{
+ "name": "Window events",
+ "kind": "survey",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Everything that reacts to the user's window: resizing, settings, focus, keys, closing.",
+ "sights": [
+  "sw/subl_reader.py:675-688",
+  "sw/subl_reader.py:458-465",
+  "sw/subl_geometry.py:22-29",
+  "sw/subl_geometry.py:31-35",
+  "sw/subl_geometry.py:37-39",
+  "sw/subl_geometry.py:41-42",
+  "sw/state.py:55-60",
+  "sw/subl_executor.py:127-134",
+  "sw/validator.py:193-201",
+  "sw/subl_commands.py:295-297",
+  "sw/subl_commands.py:239-249",
+  "sw/subl_chat.py:179-183"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [2, 26],
+   "to": [4, 37]
+  },
+  {
+   "type": "calls",
+   "from": [2, 27],
+   "to": [5, 41]
+  },
+  {
+   "type": "calls",
+   "from": [3, 32],
+   "to": [4, 37]
+  },
+  {
+   "type": "calls",
+   "from": [3, 33],
+   "to": [5, 41]
+  },
+  {
+   "type": "calls",
+   "from": [10, 245],
+   "to": [11, 179]
+  }
+ ]
+}

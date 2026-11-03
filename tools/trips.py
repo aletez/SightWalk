@@ -14,8 +14,8 @@ import subprocess
 import sys
 
 sys.path.insert(0, ".")
-from sw.ontology import (Tour, Informator, Transition, Trip, Sight, dumps,  # noqa: E402
-                         tour_data, informator_data, trip_data)
+from sw.ontology import (EXTENSION, Transition, Trip, Sight, dumps, ordered,  # noqa: E402
+                         trip_data)
 from sw.spec import sight_index  # noqa: E402
 
 FILES = sorted(glob.glob("sw/*.py")) + ["sight_walk.py"]
@@ -23,7 +23,7 @@ FILES = sorted(glob.glob("sw/*.py")) + ["sight_walk.py"]
 TRIPS = [
     ("Registering the guide",
      "The setup command keeps a token, writes it for poke, and puts Claude Code's registration line on the clipboard.",
-     ["subl_setup.SightWalkSetupCommand.run", "subl_setup.ensure_token", "subl_setup.write_config", "subl_setup.show_instructions", "subl_commands.SightWalkReplaceCommand.run"]),
+     ["subl_setup.SightWalkSetupCommand.run", "subl_setup.ensure_token", "subl_setup.show_instructions", "subl_commands.SightWalkReplaceCommand.run"]),
     ("The manual",
      "What every guide reads at its start: how to compose trips, show code, talk and mark.",
      ["manual.MANUAL: opening", "manual.MANUAL: Showing code", "manual.MANUAL: Writing code that fits the reader", "manual.MANUAL: Conversation", "manual.MANUAL: Indicators"]),
@@ -110,10 +110,10 @@ TRIPS = [
      ["validator.check_browse", "subl_executor.op_browse", "subl_reader.Reader.open_empty", "subl_reader.Reader.empty_layout"]),
     ("`open_trip`",
      "A trip opened from its file instead of composed with show.",
-     ["validator.check_open_trip", "subl_executor.trip_file", "subl_executor.op_open_trip", "ontology.trip_from"]),
-    ("Writing an informator",
-     "Trips, transitions, the informator and its tours written to files.",
-     ["ontology.trip_data", "ontology.transition_data", "ontology.informator_data", "ontology.tour_data"]),
+     ["validator.check_open_trip", "subl_executor.trip_file", "subl_executor.op_open_trip", "ontology.load", "subl_executor.leaf_sights", "subl_executor.read_json"]),
+    ("Writing a trip",
+     "A trip written to its file, a trip of trips naming its trips' files, and read back.",
+     ["ontology.trip_data", "ontology.transition_data", "ontology.trip_from", "ontology.dumps"]),
     ("Plugin start and stop",
      "Sublime loads the plugin, which starts its MCP server; a new port restarts it; on unload, "
      "trips close and the server stops.",
@@ -285,27 +285,23 @@ TRIPS = [
       "ontology.Sequence.member", "ontology.Sight.__init__", "ontology.Sight.parse",
       "ontology.Sight.spec", "ontology.Sight.member"]),
     ("The ontology: networks",
-     "Transitions between places, checked; the trip, the informator and the tour.",
+     "Transitions between places, checked; the trip, of sights or of trips, and its reading order.",
      ["ontology.Network.__init__", "ontology.slug", "ontology.Network.add", "ontology.Network.problem",
       "ontology.Transition.__init__", "ontology.Transition.__eq__", "ontology.Transition.__repr__",
       "ontology.Transition.parts", "ontology.Trip.__init__", "ontology.Trip.label",
-      "ontology.Trip.member_label", "ontology.Trip.moved", "ontology.Informator.__init__",
-      "ontology.Informator.member",
-      "ontology.Informator.label", "ontology.Informator.member_label",
-      "ontology.Tour.__init__"]),
-    ("An informator and its tour",
-     "Open Tour: an informator's tours to choose from, the informator read from its files, "
-     "its trips in the tour's order in the Tour tab, a trip opened from it, its "
-     "conversation kept, a box ticked by hand.",
-     ["subl_commands.SightWalkOpenTourCommand.run", "subl_commands.tour_choices",
-      "subl_commands.found_files", "subl_commands.read_name", "subl_commands.read_field",
-      "subl_commands.SightWalkOpenTourCommand.open", "words.trips_count", "subl_reader.Reader.open_tour", "subl_reader.read_json",
-      "ontology.tour_from",
-      "ontology.informator_from", "ontology.trip_from", "ontology.transition_from",
-      "ontology.tour", "ontology.visit", "subl_vetting.read_walked",
+      "ontology.Trip.member_label", "ontology.Trip.moved", "ontology.Trip.of_trips",
+      "ontology.Trip.find", "ontology.ordered", "ontology.visit"]),
+    ("A trip of trips opened",
+     "Open Trip: the trips of trips found in the open folders to choose from, one read from its "
+     "files, its trips in the Trips tab, a trip opened from it, its conversation kept beside "
+     "its file, a box ticked by hand.",
+     ["subl_commands.SightWalkOpenTripCommand.run", "subl_commands.tour_choices",
+      "subl_commands.found_files", "subl_commands.project", "subl_commands.read_name", "subl_commands.read_field",
+      "subl_commands.SightWalkOpenTripCommand.open", "words.trips_count", "subl_reader.Reader.open_tour", "subl_reader.read_json",
+      "ontology.load", "ontology.transition_from", "subl_vetting.read_walked",
       "subl_reader.Reader.tour_link", "subl_reader.Reader.keep_transcript", "subl_reader.Reader.kept_marks", "subl_reader.Reader.line_text", "subl_reader.Reader.restore_marks", "subl_reader.kept_frame", "subl_reader.transcripts_path",
-      "subl_reader.read_transcripts", "subl_chat.set_transcript",
-      "ontology.dumps", "subl_vetting.save_walked", "subl_reader.Reader.draw_tour",
+      "subl_reader.read_transcript", "subl_chat.set_transcript",
+      "subl_vetting.save_walked", "subl_reader.Reader.draw_tour",
       "subl_vetting.show_tour"]),
     ("Questions the code already asks",
      "Guards found in the code itself, carried to the sights that use the same objects without "
@@ -331,8 +327,8 @@ TRIPS = [
      "Graphviz's PNG read, unfiltered, cropped and written again, in pure Python.",
      ["pngcut.read", "pngcut.unfilter", "pngcut.predict", "pngcut.crop", "pngcut.write"]),
     ("The tour map's source",
-     "The Tour tab asks for the tour map: each trip a row of its sights named file:function, "
-     "the arrows between trips taken from the informator.",
+     "The Trips tab asks for the map of the trips: each trip a row of its sights named "
+     "file:function, the arrows between trips taken from the trip of trips.",
      ["subl_reader.Reader.draw_tour", "subl_reader.Reader.tour_sight", "tourmap.cross_arrows",
       "tourmap.tour_dot", "tourmap.column"]),
     ("Each sight's box",
@@ -400,7 +396,8 @@ OWN_TRIPS = {
     "subl_vetting.draw_map": "Drawing the Map",
     "subl_executor.wait_for_user": "`wait_for_user`: a message sent",
     "manual.tool": "The tools' schemas",
-    "ontology.trip_from": "`open_trip`",
+    "ontology.trip_from": "Writing a trip",
+    "ontology.load": "`open_trip`",
     "subl_reader.Reader.tool_view": "The Tools pane's tabs",
 }
 
@@ -436,7 +433,7 @@ LEADS = [
     ("A tool call reaches Sublime's thread", "`settings`"),
     ("A tool call reaches Sublime's thread", "`browse`"),
     ("A tool call reaches Sublime's thread", "`open_trip`"),
-    ("`open_trip`", "Writing an informator"),
+    ("`open_trip`", "Writing a trip"),
     ("Plugin start and stop", "Registering the guide"),
     ("`show`: the trip judged", "What the validator refuses"),
     ("`show`: the window opens", "A new reader window"),
@@ -466,7 +463,7 @@ LEADS = [
     ("One colour scheme for the trips", "Words in two languages"),
     ("Words in two languages", "Endings"),
     ("Drawing the Map", "`open_trip`"),
-    ("Writing an informator", "An informator and its tour"),
+    ("Writing a trip", "A trip of trips opened"),
 ]
 NEEDS = [  # (trip, the trip it needs understood first)
     ("`show`: the trip made", "The ontology: networks"),
@@ -519,7 +516,7 @@ TOURS = [
         "`settings`",
         "`browse`",
         "`open_trip`",
-        "Writing an informator",
+        "Writing a trip",
     ]),
 ]
 
@@ -529,7 +526,7 @@ SURVEYS = {"The manual", "The tools' schemas", "The other HTTP verbs", "What the
 
 # Whose method a call on another object reaches, by the object's name: the code's own
 # convention (a reader is called reader or owner), not a guess by the method's name.
-RECEIVERS = {"informator": "ontology.Informator", "trip": "ontology.Trip",
+RECEIVERS = {"trip": "ontology.Trip",
              "reader": "subl_reader.Reader", "owner": "subl_reader.Reader", "current_reader": "subl_reader.Reader",
              "require_ready": "subl_reader.Reader", "new_reader": "subl_reader.Reader",
              "reader_for": "subl_reader.Reader", "editor": "subl_editor.Editor", "sight": "plan.Pane"}
@@ -775,7 +772,7 @@ def anchored(story, sights):
 # tags at their own sights; a trip without one tells what the list above says of it.
 STORIES = {
     "Registering the guide":
-        "Before any guide can talk to Sublime, <here at=\"(a)\">the setup command</here> <calls at=\"(a) (b)\">keeps a secret token</calls>, <calls at=\"(a) (c)\">writes it down</calls> for the terminal tools, and <calls at=\"(a) (d)\">hands the user the one line</calls> that registers SightWalk with Claude Code. <here at=\"(e)\">Replacing a view's text</here> is the small helper every pane uses to show it.",
+        "Before any guide can talk to Sublime, <here at=\"(a)\">the setup command</here> <calls at=\"(a) (b)\">keeps a secret token</calls> in its own file, and <calls at=\"(a) (c)\">hands the user the one line</calls> that registers SightWalk with Claude Code. <here at=\"(d)\">Replacing a view's text</here> is the small helper every pane uses to show it.",
     "The manual":
         "A guide knows SightWalk only from this text. <here at=\"(a)\">It opens</here> with what a trip is, <here at=\"(b)\">says how to show code</here> one function a sight, <here at=\"(c)\">asks for code that fits the reader</here>, <here at=\"(d)\">sets the manners of the conversation</here>, and <here at=\"(e)\">teaches the marks</here> that tie words to lines.",
     "The tools' schemas":
@@ -833,9 +830,9 @@ STORIES = {
     "`browse`":
         "<here at=\"(a)\">The folder must exist</here>; <here at=\"(b)\">browse</here> <calls at=\"(b) (c)\">opens a trip without sights</calls>, <here at=\"(d)\">the folder's files</here> in their place.",
     "`open_trip`":
-        "<here at=\"(b)\">The file is read</here> and <here at=\"(a)\">judged</here> like show; <calls at=\"(c) (d)\">the trip is made from it</calls>, its story included, and <here at=\"(c)\">visited</here> in the window.",
-    "Writing an informator":
-        "<here at=\"(a)\">A trip</here> is written with <calls at=\"(a) (b)\">its transitions</calls> and story; <here at=\"(c)\">the informator</here> names its trips' files and <here at=\"(d)\">a tour</here> its order.",
+        "<here at=\"(b)\">The file is read</here>, <calls at=\"(b) (d)\">its trips too</calls>, and <here at=\"(a)\">judged</here> like show, <calls at=\"(b) (e)\">the sights of all its trips</calls>; the trip is <here at=\"(c)\">visited</here> in the window, a trip of trips opened with its trips listed.",
+    "Writing a trip":
+        "<here at=\"(a)\">A trip</here> is written with <calls at=\"(a) (b)\">its transitions</calls> and story, a trip of trips naming its trips' files; <here at=\"(c)\">it is read back</here> the same way, and <here at=\"(d)\">the JSON</here> keeps each place on one line.",
 }
 LONG_TRIP = 5
 
@@ -846,8 +843,9 @@ def own_trip(name):
 
 
 def between_trips(found, imported):
-    """The informator's transitions: the reading paths (LEADS, NEEDS), every sight's own trip,
-    and the calls that leave a trip, to the callee in its own trip."""
+    """The transitions between the trips of the whole: the reading paths (LEADS, NEEDS), every
+    sight's own trip, and the calls that leave a trip, to the callee in its own trip; a trip by
+    its id, as indices are known only once the trips are put in order (see by_index)."""
     ids = [Trip(title, []).id for title, _, _ in TRIPS]
     slug = lambda title: Trip(title, []).id  # noqa: E731
     out = [Transition("leads_to", (slug(a),), (slug(b),)) for a, b in LEADS]
@@ -864,22 +862,32 @@ def between_trips(found, imported):
     return out
 
 
+def by_index(transitions, trips):
+    """The transitions among trips, their places starting with a trip's index in trips instead
+    of its id; those leaving trips dropped."""
+    ids = [trip.id for trip in trips]
+    return [Transition(t.type, (ids.index(t.source[0]),) + t.source[1:],
+                       (ids.index(t.target[0]),) + t.target[1:])
+            for t in transitions if t.source[0] in ids and t.target[0] in ids]
+
+
 def write_files(specs, commit):
-    """docs/trips/<id>.json for every trip, docs/informators/sightwalk.json naming them."""
+    """docs/trips/<id>.sightwalk-trip for every trip, and beside them the trips of trips: the
+    whole, SightWalk, in reading order, and the ones written by hand (TOURS)."""
     found, imported = definitions()
     made = [make_trip(t, about, ns, specs, found, imported, commit) for t, about, ns in TRIPS]
     os.makedirs("docs/trips", exist_ok=True)
-    os.makedirs("docs/informators", exist_ok=True)
     for trip in made:
-        write_json("docs/trips/%s.json" % trip.id, trip_data(trip))
-    informator = Informator("SightWalk", made, between_trips(found, imported), commit)
-    files = {trip.id: "../trips/%s.json" % trip.id for trip in made}
-    write_json("docs/informators/sightwalk.json", informator_data(informator, files))
-    os.makedirs("docs/tours", exist_ok=True)
+        write_json("docs/trips/%s%s" % (trip.id, EXTENSION), trip_data(trip))
+    files = {trip.id: trip.id + EXTENSION for trip in made}
+    between = between_trips(found, imported)
+    whole = ordered(Trip("SightWalk", made, by_index(between, made), commit, "survey",
+                         "The whole plugin, every function in a trip at least."))
+    write_json("docs/trips/sightwalk" + EXTENSION, trip_data(whole, files))
     for name, titles in TOURS:
-        chosen = Tour(informator, [informator.member(Trip(t, []).id) for t in titles], (), name)
-        write_json("docs/tours/%s.json" % Trip(name, []).id,
-                   tour_data(chosen, "../informators/sightwalk.json"))
+        chosen = [next(trip for trip in made if trip.id == Trip(t, []).id) for t in titles]
+        write_json("docs/trips/%s%s" % (Trip(name, []).id, EXTENSION), trip_data(
+            Trip(name, chosen, by_index(between, chosen), commit), files))
 
 
 def write_json(path, data):

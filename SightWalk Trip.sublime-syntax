@@ -1,0 +1,8 @@
+%YAML 1.2
+---
+# A trip's file (*.sightwalk-trip) is JSON: highlighted as JSON (Jakub, 2026-11-03).
+name: SightWalk Trip
+file_extensions: [sightwalk-trip]
+scope: source.json.sightwalk-trip
+extends: Packages/JSON/JSON.sublime-syntax
+contexts: {}

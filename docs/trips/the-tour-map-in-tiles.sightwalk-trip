@@ -1,0 +1,41 @@
+{
+ "name": "The tour map in tiles",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "dot lays the map out once to find each trip's frame; the picture is cut into tiles, each a link that opens the trip it lies in.",
+ "sights": [
+  "sw/subl_vetting.py:244-251",
+  "sw/subl_vetting.py:254-270",
+  "sw/subl_vetting.py:273-292",
+  "sw/tourmap.py:69-91",
+  "sw/subl_vetting.py:300-305",
+  "sw/subl_vetting.py:308-324"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 251],
+   "to": [1, 254]
+  },
+  {
+   "type": "calls",
+   "from": [1, 262],
+   "to": [2, 273]
+  },
+  {
+   "type": "calls",
+   "from": [2, 274],
+   "to": [4, 300]
+  },
+  {
+   "type": "calls",
+   "from": [2, 281],
+   "to": [4, 300]
+  },
+  {
+   "type": "calls",
+   "from": [2, 284],
+   "to": [3, 69]
+  }
+ ]
+}

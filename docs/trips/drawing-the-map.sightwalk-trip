@@ -1,0 +1,187 @@
+{
+ "name": "Drawing the Map",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The graph in dot's language, drawn by Graphviz off the main thread, shown as an image.",
+ "sights": [
+  "sw/subl_vetting.py:132-140",
+  "sw/subl_vetting.py:125-129",
+  "sw/callmap.py:120-141",
+  "sw/callmap.py:93-99",
+  "sw/callmap.py:70-73",
+  "sw/callmap.py:76-78",
+  "sw/callmap.py:81-90",
+  "sw/callmap.py:62-63",
+  "sw/callmap.py:66-67",
+  "sw/callmap.py:102-106",
+  "sw/callmap.py:109-117",
+  "sw/subl_vetting.py:143-155",
+  "sw/subl_vetting.py:158-160",
+  "sw/subl_vetting.py:169-184",
+  "sw/subl_vetting.py:187-192",
+  "sw/subl_commands.py:488-489",
+  "sw/subl_vetting.py:195-198"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 135],
+   "to": [1, 125]
+  },
+  {
+   "type": "calls",
+   "from": [0, 137],
+   "to": [16, 195]
+  },
+  {
+   "type": "calls",
+   "from": [0, 139],
+   "to": [2, 120]
+  },
+  {
+   "type": "calls",
+   "from": [0, 140],
+   "to": [11, 143]
+  },
+  {
+   "type": "calls",
+   "from": [2, 128],
+   "to": [8, 66]
+  },
+  {
+   "type": "calls",
+   "from": [2, 130],
+   "to": [8, 66]
+  },
+  {
+   "type": "calls",
+   "from": [2, 133],
+   "to": [3, 93]
+  },
+  {
+   "type": "calls",
+   "from": [2, 135],
+   "to": [9, 102]
+  },
+  {
+   "type": "calls",
+   "from": [2, 138],
+   "to": [7, 62]
+  },
+  {
+   "type": "calls",
+   "from": [2, 140],
+   "to": [10, 109]
+  },
+  {
+   "type": "calls",
+   "from": [3, 95],
+   "to": [6, 81]
+  },
+  {
+   "type": "calls",
+   "from": [3, 97],
+   "to": [6, 81]
+  },
+  {
+   "type": "calls",
+   "from": [3, 98],
+   "to": [4, 70]
+  },
+  {
+   "type": "calls",
+   "from": [3, 99],
+   "to": [4, 70]
+  },
+  {
+   "type": "calls",
+   "from": [4, 72],
+   "to": [8, 66]
+  },
+  {
+   "type": "calls",
+   "from": [4, 73],
+   "to": [8, 66]
+  },
+  {
+   "type": "calls",
+   "from": [5, 77],
+   "to": [7, 62]
+  },
+  {
+   "type": "calls",
+   "from": [5, 78],
+   "to": [8, 66]
+  },
+  {
+   "type": "calls",
+   "from": [6, 87],
+   "to": [5, 76]
+  },
+  {
+   "type": "calls",
+   "from": [6, 88],
+   "to": [4, 70]
+  },
+  {
+   "type": "calls",
+   "from": [6, 89],
+   "to": [8, 66]
+  },
+  {
+   "type": "calls",
+   "from": [7, 63],
+   "to": [8, 66]
+  },
+  {
+   "type": "calls",
+   "from": [9, 106],
+   "to": [7, 62]
+  },
+  {
+   "type": "calls",
+   "from": [10, 113],
+   "to": [8, 66]
+  },
+  {
+   "type": "calls",
+   "from": [10, 114],
+   "to": [8, 66]
+  },
+  {
+   "type": "calls",
+   "from": [10, 117],
+   "to": [4, 70]
+  },
+  {
+   "type": "calls",
+   "from": [11, 153],
+   "to": [16, 195]
+  },
+  {
+   "type": "calls",
+   "from": [11, 155],
+   "to": [13, 169]
+  },
+  {
+   "type": "calls",
+   "from": [13, 177],
+   "to": [12, 158]
+  },
+  {
+   "type": "calls",
+   "from": [13, 184],
+   "to": [14, 187]
+  },
+  {
+   "type": "calls",
+   "from": [14, 192],
+   "to": [13, 169]
+  },
+  {
+   "type": "calls",
+   "from": [15, 489],
+   "to": [14, 187]
+  }
+ ]
+}

@@ -24,7 +24,7 @@ exact lines it is about, in both directions.
   code or by selecting it, so "this" and "here" mean exactly those lines, or characters.
 
 In scope: the tools the guide calls, their arguments and replies, the data model of sights,
-trips, informators and tours, the place grammar, the inline tags and the rules a conforming tool
+trips (of sights or of trips), the place grammar, the inline tags and the rules a conforming tool
 enforces. Out of scope: how a tool draws anything (Sublime windows, colours, gutter icons), how
 the guide reasons, editing permissions of the agent.
 
@@ -86,23 +86,26 @@ From `sw/ontology.py` and DECISIONS.md, "Ontology".
   | `passes_data` | a value made at the source is used at the target |
   | `comparable`  | worth comparing; direction means nothing |
 
-  In an informator only: `own_trip` (⟨trip, sight, a definition's line⟩ → ⟨trip⟩: the trip that
-  definition has of its own). All transitions are given by the author; a tool may validate them,
-  never infer them.
-- **Informator**: a network of trips, unordered, covering the whole program's code: every
-  function in at least one trip. Places are ⟨⟩, ⟨trip⟩, ⟨trip, sight⟩, ⟨trip, sight, line⟩, a
-  trip by its id. It may keep each trip's conversation (transcripts). The ontology does not
-  check coverage; SightWalk's `tools/trips.py` does for its own informator.
-- **Tour**: one informator's trips in one order. Either laid out from the informator by
-  transition types (default `leads_to` and `unblocks`: from each trip nothing leads to, along
-  `leads_to` depth first, a trip that unblocks another before it), or chosen and ordered
-  by an author under a name.
-- **Commit**: a trip and an informator may name the commit their line numbers are counted in.
-  Nothing in the live protocol uses it yet (see 9.1).
+  In a trip of trips only: `own_trip` (⟨trip, sight, a definition's line⟩ → ⟨trip⟩: the trip
+  that definition has of its own). All transitions are given by the author; a tool may validate
+  them, never infer them.
+- **Trip of trips** (Jakub, 2026-11-03; it replaced the informator and the tour of earlier
+  drafts): a trip whose members are trips instead of sights, at any depth, read in its order.
+  For now a trip holds sights or trips, never both. Places go through its trips by index:
+  ⟨⟩, ⟨trip⟩, ⟨trip, sight⟩, ⟨trip, sight, line⟩, deeper for deeper nesting. A whole program's
+  code may be one trip of trips (a survey) with every function in at least one of its trips; the
+  ontology does not check coverage, SightWalk's `tools/trips.py` does for its own. Its order may
+  be laid out by transition types (`ontology.ordered`, default `leads_to` and `unblocks`: from
+  each trip nothing leads to, along `leads_to` depth first, a trip that unblocks another before
+  it), or chosen by an author.
+- **Commit**: a trip may name the commit its line numbers are counted in. Nothing in the live
+  protocol uses it yet (see 9.1).
 
-### 4.1 Files (JSON)
+### 4.1 Files (`*.sightwalk-trip`, JSON)
 
-A trip file (`docs/trips/linking-words-to-code.json`, shortened). Places in files are lists of
+One format for a trip at any level, named after its first implementation, as `.tmLanguage` and
+`.sublime-syntax` are (Jakub, 2026-11-03). A trip of sights
+(`docs/trips/linking-words-to-code.sightwalk-trip`, shortened). Places in files are lists of
 indices, not names:
 
 ```json
@@ -115,22 +118,22 @@ indices, not names:
 }
 ```
 
-An informator file names its trips' files (relative to itself), so a trip stays self-contained;
-its transitions' places start with a trip id (`docs/informators/sightwalk.json`):
+A trip of trips has `trips` instead of `sights`: its trips' files, relative to its own, so each
+trip stays self-contained and can serve several trips of trips (`docs/trips/sightwalk.sightwalk-trip`):
 
 ```json
 {
  "name": "SightWalk",
- "commit": "9c3c6511ed198c981c38788406842677c7b1336d",
- "trips": ["../trips/plugin-start-and-stop.json", "../trips/setting-up-the-agent-bridge.json"],
- "transitions": [{"type": "leads_to", "from": ["plugin-start-and-stop"],
-                  "to": ["setting-up-the-agent-bridge"]}]
+ "kind": "survey",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The whole plugin, every function in a trip at least.",
+ "trips": ["plugin-start-and-stop.sightwalk-trip", "registering-the-guide.sightwalk-trip"],
+ "transitions": [{"type": "leads_to", "from": [0], "to": [1]}]
 }
 ```
 
-Transcripts sit beside it in `<name>.transcripts.json`, `{trip id: text}`. A tour file
-(`docs/tours/how-the-program-talks-to-the-agent.json`): `{"name", "informator": "<file>",
-"trips": [trip ids in order]}`.
+A trip's conversation, kept by the tool, sits beside its file in `<name>.transcripts.json`,
+`{"transcript": text, "marks": ...}`, whichever trip of trips it was walked in.
 
 Schema of a transition in `show` (`sw/manual.py`, `TRANSITION`):
 
@@ -156,7 +159,7 @@ guide always writes `(c)`. Capitals are reserved for icons, so names and icons n
 | `(c):34:12-36:5` | characters from 34:12 to 36:5          | `<here>`, the `here` reply field |
 | `(>):1:10-11`  | the bench's draft (its prompt is `>>>`), its lines from 1; any form above | test commands; reserved for places in the conversation |
 | `[2, 34]`, `[2]` | sight index and file line              | trip files |
-| `[trip-id, 2, 34]` | ⟨trip, sight, line⟩                   | informator files |
+| `[5, 2, 34]`   | ⟨trip, sight, line⟩                       | files of trips of trips |
 
 Lines are always **file** lines, not lines within the sight. A place in a mark must lie inside its
 sight's range.
@@ -170,7 +173,7 @@ correct it.
 | tool | parameters | what it does | why it exists |
 |------|------------|--------------|---------------|
 | `show` | `sights` [spec] (required); `transitions` [{type, from, to}] (required, `[]` when none); `trip` string (required); `root` string | Opens a reader, or replaces the trip in it, with the sights in the given order, scrolled to the top; draws the transitions on the Map. Replies with the sights' names, `{"(a)": spec, …}`. | The guide, not the user, chooses which code answers the question and in what order: the trip is the guide's first claim about the code, and naming its transitions makes that claim checkable (the Map draws exactly them, never guesses). |
-| `open_trip` | `file` path (required); `root` string | Opens a trip saved as a file (name, kind, sights, transitions), as an informator keeps it. | Trips prepared once, for documentation or a tour, can be walked again without the guide recomposing them, and stay comparable across sessions. |
+| `open_trip` | `file` path (required); `root` string | Opens a trip saved in a `*.sightwalk-trip` file (name, kind, story, sights or trips, transitions); a trip of trips with its trips listed. | Trips prepared once, for documentation or a trip of trips, can be walked again without the guide recomposing them, and stay comparable across sessions. |
 | `say` | `text` (required): the answer, with name tags and mark tags (section 7); `status` string | Appends the answer to the bench, frames its marked words, puts icons and arrows on the marked lines, draws its jumps on the Map. Replies `{"ok": true}`. | Answers must be grounded: every claim about code is tied to the exact places it is about, so the user can check it with one click instead of trusting prose. The validator refuses line numbers in prose and an answer about code with no marks. |
 | `wait_for_user` | `timeout_s` integer (≤ 50) | Blocks until the user sends a message, then returns it: `text` (with the user's `<here>` links), `visible`, `here`, `selected`, `edited`, `unanswered`; or `{"timeout": true, "next": …}`. | The conversation happens in the tool, not in the agent's terminal; the guide must keep listening, and must not fill silence (it is told to call again at once and say nothing). The reply carries what "this" means, so the guide never guesses. |
 | `state` | none | Returns the sights, the visible ones and `here`. | Lets the guide check what the user sees before answering, without waiting for a message. |
@@ -327,7 +330,7 @@ Rule 22 is detected heuristically (`marks.speaks_of_code`: a name tag, a backtic
    (or a content anchor), a rule for what a tool does when the commit differs, and moving
    transitions across commits.
 2. **Capability negotiation.** Today the guide learns everything from one manual. Needed: a
-   declared protocol version and capabilities (e.g. editing, browse, informators, max marks per
+   declared protocol version and capabilities (e.g. editing, browse, trips of trips, max marks per
    line, sight-name alphabet) in `initialize`, so a guide adapts to a tool that offers less.
 3. **Semantics vs presentation.** The manual mixes both (gutter, strip, colours, "one and a half
    sights on screen", 25-line functions). Needed: a normative core (7.1, 8) and a separate
@@ -340,8 +343,8 @@ Rule 22 is detected heuristically (`marks.speaks_of_code`: a name tag, a backtic
    yet for a person to make one (linking words makes `here` only).
 7. **Versioning.** `serverInfo.version` is `"1.0"` and fixed; the protocol has no version of its
    own. Needed: a version in the manual and in `initialize`, and a policy for changes.
-8. **Informators and tours over the wire.** They exist as files; only `open_trip` opens one trip.
-   No call opens an informator, follows a tour or reports where in it the user is.
+8. **Trips of trips over the wire.** `open_trip` opens one from its file, but no call reports
+   which of its trips the user is in, or which they ticked as walked.
 9. **Stop and user-initiated events.** The user stopping an answer is seen only as refusals
    (rule 1); there is no event or reply field for it.
 10. **Machine-readable refusals.** Errors are prose; a code per rule (section 8's numbers) would

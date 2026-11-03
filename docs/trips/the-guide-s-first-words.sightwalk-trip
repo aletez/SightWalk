@@ -1,0 +1,12 @@
+{
+ "name": "The guide's first words",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(a):63\">The guide is started</here> in the background with <here at=\"(b):20\">a short prompt</here>: listen to the bench. Its first call, <here at=\"(c):256\">wait_for_user</here>, takes the message that woke it from the shared inbox.",
+ "sights": [
+  "sw/subl_guide.py:63-75",
+  "sw/subl_guide.py:20-25",
+  "sw/subl_executor.py:256-270"
+ ],
+ "transitions": []
+}

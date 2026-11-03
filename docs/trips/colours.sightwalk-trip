@@ -1,0 +1,80 @@
+{
+ "name": "Colours",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Every file in its own hue, schemes written and set once Sublime has indexed them.",
+ "sights": [
+  "sw/subl_reader.py:337-342",
+  "sw/subl_tint.py:282-285",
+  "sw/subl_tint.py:242-248",
+  "sw/subl_tint.py:22-26",
+  "sw/subl_tint.py:128-156",
+  "sw/subl_tint.py:41-53",
+  "sw/subl_tint.py:33-38",
+  "sw/subl_tint.py:76-81",
+  "sw/subl_tint.py:259-274",
+  "sw/subl_tint.py:230-239"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 342],
+   "to": [1, 282]
+  },
+  {
+   "type": "calls",
+   "from": [1, 283],
+   "to": [3, 22]
+  },
+  {
+   "type": "calls",
+   "from": [1, 283],
+   "to": [2, 242]
+  },
+  {
+   "type": "calls",
+   "from": [1, 285],
+   "to": [8, 259]
+  },
+  {
+   "type": "calls",
+   "from": [2, 247],
+   "to": [4, 128]
+  },
+  {
+   "type": "calls",
+   "from": [4, 132],
+   "to": [5, 41]
+  },
+  {
+   "type": "calls",
+   "from": [4, 138],
+   "to": [6, 33]
+  },
+  {
+   "type": "calls",
+   "from": [4, 146],
+   "to": [6, 33]
+  },
+  {
+   "type": "calls",
+   "from": [4, 149],
+   "to": [7, 76]
+  },
+  {
+   "type": "calls",
+   "from": [4, 153],
+   "to": [6, 33]
+  },
+  {
+   "type": "calls",
+   "from": [4, 156],
+   "to": [7, 76]
+  },
+  {
+   "type": "calls",
+   "from": [8, 274],
+   "to": [9, 230]
+  }
+ ]
+}

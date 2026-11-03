@@ -15,7 +15,7 @@ from . import state, subl_chat, subl_scrollbars, tokenfile
 from .config import (DEFAULT_BENCH_SIDE, DEFAULT_CONVERSATION_HEIGHT, DEFAULT_PORT, SETTINGS_FILE,
                      TINT)
 from .marks import read_marks, untag
-from .ontology import trip_from
+from .ontology import load
 from .subl_reader import Reader
 from .spec import functions_in, units_in, parse_spec, repo_root, sight_name
 from .validator import check, trip_of
@@ -135,12 +135,20 @@ def op_settings(args, facts):
 
 
 def op_open_trip(args, facts):
-    """A trip from its file (written by an informator's author), its paths relative to root, by
-    default the file's repository."""
+    """A trip from its file (written by its author), its paths relative to root, by default the
+    file's repository; a trip of trips opens with its trips in the Trips tab."""
     trip = facts["trip"]
-    (state.current_reader() or new_reader()).visit(trip, facts["root"])
+    reader = state.current_reader() or new_reader()
+    if trip.of_trips:
+        reader.open_tour(trip.file)
+    else:
+        reader.visit(trip, facts["root"])
     state.ADDRESSED = True
     subl_scrollbars.reader_focused(True)
+    if trip.of_trips:
+        return {"ok": True, "trip": trip.name, "trips": [member.name for member in trip],
+                "shown": reader.trip.name if reader.trip else None,
+                "sights": named([sight.spec for sight in reader.sights])}
     return {"ok": True, "trip": trip.name, "sights": named([sight.spec for sight in trip])}
 
 
@@ -190,14 +198,14 @@ def sight_functions(found):
 
 
 def trip_file(file, root):
+    """The trip in file, and its sights' files; a trip of trips, the sights of all its trips."""
     path = os.path.expanduser(file)
     try:
-        with open(path, encoding="utf-8") as f:
-            trip = trip_from(json.load(f))
+        trip = load(path, read_json)
     except (OSError, ValueError, KeyError) as e:
         return {"trip_error": str(e)}
     root = root or repo_root(path)
-    found = sight_files([sight.spec for sight in trip], root)
+    found = sight_files([sight.spec for sight in leaf_sights(trip)], root)
     return {"trip": trip, "root": root, "files": found, "functions": sight_functions(found)}
 
 
@@ -274,3 +282,13 @@ def load_config():
         settings.erase("token")
         sublime.save_settings(SETTINGS_FILE)
     CONFIG["token"] = tokenfile.read().get("token")
+
+
+def leaf_sights(trip):
+    """trip's sights, or those of the trips it holds, at any depth."""
+    return [s for m in trip for s in (leaf_sights(m) if hasattr(m, "of_trips") else [m])]
+
+
+def read_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)

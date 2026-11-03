@@ -1,9 +1,10 @@
-"""The tour map (Jakub, 2026-10-20): what the Map is to a trip, the Tour tab shows for a tour, a
-signpost of the main and secret passages between its trips, as in IKEA. Each trip a column of its
-sights in a frame with its number and title, the columns side by side at whatever height their
-passages give them (Jakub); a sight named file:function, its height hinting at its lines, in its
-file's hue, as in the sights' headers; arrows only between trips, with a legend. A click on a
-trip's frame opens it, so the picture is cut into tiles, each a link (see tiles). Pure."""
+"""The map of trips (Jakub, 2026-10-20): what the Sights tab's map is to a trip, the Trips tab shows
+for a trip of trips, a signpost of the main and secret passages between its trips, as in IKEA.
+Each trip a column of its sights in a frame with its number and title, the columns side by side
+at whatever height their passages give them (Jakub); a sight named file:function, its height
+hinting at its lines, in its file's hue, as in the sights' headers; arrows only between trips,
+with a legend. A click on a trip's frame opens it, so the picture is cut into tiles, each a link
+(see tiles). Pure."""
 
 from .callmap import STYLES, legend, quote
 
@@ -51,7 +52,7 @@ def tour_dot(trips, arrows, style):
 
 
 def cross_arrows(transitions, ids, sizes):
-    """The informator's passages between two trips of the tour, as ((trip, sight), (trip,
+    """The passages between two trips of a trip of trips (trips by their index), as ((trip, sight), (trip,
     sight), type); a trip named alone stands at its last sight as a source, its first as a
     target, so a passage runs from where one trip ends to where the next begins."""
     found = set()

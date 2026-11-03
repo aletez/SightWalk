@@ -1,0 +1,11 @@
+{
+ "name": "`settings`",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(a):193\">Only known settings</here> may change; <here at=\"(b):127\">the values</here> are saved and the rest returned.",
+ "sights": [
+  "sw/validator.py:193-201",
+  "sw/subl_executor.py:127-134"
+ ],
+ "transitions": []
+}

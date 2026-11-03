@@ -1,0 +1,35 @@
+{
+ "name": "The tour map's source",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The Trips tab asks for the map of the trips: each trip a row of its sights named file:function, the arrows between trips taken from the trip of trips.",
+ "sights": [
+  "sw/subl_reader.py:1251-1261",
+  "sw/subl_reader.py:1263-1276",
+  "sw/tourmap.py:53-66",
+  "sw/tourmap.py:33-50",
+  "sw/tourmap.py:22-30"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 1256],
+   "to": [3, 33]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1257],
+   "to": [1, 1263]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1258],
+   "to": [2, 53]
+  },
+  {
+   "type": "calls",
+   "from": [3, 43],
+   "to": [4, 22]
+  }
+ ]
+}

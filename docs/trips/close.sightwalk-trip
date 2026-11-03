@@ -1,0 +1,11 @@
+{
+ "name": "`close`",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(a):182\">close</here> needs a trip to close; <here at=\"(b):107\">the window goes</here>, as if the user closed it.",
+ "sights": [
+  "sw/validator.py:182-184",
+  "sw/subl_executor.py:107-109"
+ ],
+ "transitions": []
+}

@@ -1,0 +1,114 @@
+{
+ "name": "The guide's permissions",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The Permissions tab: a field ticked, remembered or not, and the guide SightWalk started restarted while it waits with the tools allowed now.",
+ "sights": [
+  "sw/subl_reader.py:1278-1281",
+  "sw/subl_vetting.py:367-387",
+  "sw/subl_reader.py:1283-1298",
+  "sw/subl_vetting.py:390-392",
+  "sw/subl_guide.py:126-132",
+  "sw/permissions.py:37-39",
+  "sw/subl_guide.py:135-146",
+  "sw/subl_guide.py:107-111",
+  "sw/subl_guide.py:114-116",
+  "sw/permissions.py:23-34",
+  "sw/permissions.py:42-44",
+  "sw/subl_guide.py:149-151",
+  "sw/subl_reader.py:1300-1304",
+  "sw/subl_guide.py:119-123"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 1279],
+   "to": [7, 107]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1279],
+   "to": [1, 367]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1280],
+   "to": [8, 114]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1280],
+   "to": [11, 149]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1281],
+   "to": [2, 1283]
+  },
+  {
+   "type": "calls",
+   "from": [2, 1287],
+   "to": [8, 114]
+  },
+  {
+   "type": "calls",
+   "from": [2, 1289],
+   "to": [3, 390]
+  },
+  {
+   "type": "calls",
+   "from": [2, 1291],
+   "to": [4, 126]
+  },
+  {
+   "type": "calls",
+   "from": [2, 1293],
+   "to": [13, 119]
+  },
+  {
+   "type": "calls",
+   "from": [2, 1296],
+   "to": [12, 1300]
+  },
+  {
+   "type": "calls",
+   "from": [2, 1297],
+   "to": [0, 1278]
+  },
+  {
+   "type": "calls",
+   "from": [4, 128],
+   "to": [7, 107]
+  },
+  {
+   "type": "calls",
+   "from": [4, 130],
+   "to": [5, 37]
+  },
+  {
+   "type": "calls",
+   "from": [4, 130],
+   "to": [7, 107]
+  },
+  {
+   "type": "calls",
+   "from": [4, 132],
+   "to": [6, 135]
+  },
+  {
+   "type": "calls",
+   "from": [12, 1303],
+   "to": [13, 119]
+  },
+  {
+   "type": "calls",
+   "from": [12, 1304],
+   "to": [0, 1278]
+  },
+  {
+   "type": "calls",
+   "from": [13, 123],
+   "to": [6, 135]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "name": "The tools over the window",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "[⤢] in the Tools header lays the tools over almost the whole window under the top headers, kept apart; [Restore size] in the trip's header brings them back. Hovering a button says what it does.",
+ "sights": [
+  "sw/subl_reader.py:941-955",
+  "sw/subl_commands.py:361-364",
+  "sw/subl_reader.py:957-986",
+  "sw/subl_vetting.py:99-102",
+  "sw/subl_chat.py:186-195"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [1, 364],
+   "to": [0, 941]
+  }
+ ]
+}

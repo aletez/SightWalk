@@ -1,0 +1,25 @@
+{
+ "name": "`show`: the trip made",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(b):130\">A sight</here> is parsed from \"file:begin-end\", and <here at=\"(a):10\">its path resolved</here> for opening. <here at=\"(c):163\">A trip</here> is <calls at=\"(c):163 (d):94\">a network</calls> whose transitions <here at=\"(e):110\">must fit</here> its sights.",
+ "sights": [
+  "sw/spec.py:10-23",
+  "sw/ontology.py:130-138",
+  "sw/ontology.py:163-170",
+  "sw/ontology.py:94-101",
+  "sw/ontology.py:110-120"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [2, 170],
+   "to": [3, 94]
+  },
+  {
+   "type": "calls",
+   "from": [3, 98],
+   "to": [4, 110]
+  }
+ ]
+}

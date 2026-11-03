@@ -1,5 +1,6 @@
-"""The Tools pane (Jakub's name for now) under the Vetting Bench, with tabs in its header: Map, the
-trip's sights as a call graph drawn by Graphviz, and Tour, an informator's trips in one order."""
+"""The Tools pane (Jakub's name for now) under the Vetting Bench, with tabs in its header: Sights, the
+trip's sights as a call graph drawn by Graphviz, and Trips, the trips of the trip above it in
+their order, with their map."""
 
 import hashlib
 import json
@@ -20,7 +21,7 @@ from .permissions import KEYS
 from .subl_views import FADED, kept, make_side_view, phantoms
 from .words import word
 
-TABS = ("Map", "Tour", "Answers", "Adventures", "Permissions")
+TABS = ("Sights", "Trips", "Answers", "Adventures", "Permissions")
 WALKED = os.path.join(os.path.expanduser("~"), ".sight_walk", "walked.json")
 # Where Graphviz is usually installed; Sublime does not see the shell's PATH.
 PLACES = ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"]
@@ -71,9 +72,9 @@ def toggle_html(panning):
 def show_tabs(header, active):
     """The tabs as words of the Tools pane's header, the shown one highlighted; a click on one
     shows it (see tab_at)."""
-    if kept(header).get("tabs") == (active, word("Map")):
+    if kept(header).get("tabs") == (active, word("Sights")):
         return
-    kept(header)["tabs"] = (active, word("Map"))
+    kept(header)["tabs"] = (active, word("Sights"))
     words = [" %s " % word(t) for t in TABS]
     header.run_command("sight_walk_replace", {"text": " " + TAB_GAP.join(words) + " "})
     spans, start = [], 1
@@ -197,10 +198,10 @@ def show_note(view, html, key="sight_walk_map"):
         [sublime.Phantom(sublime.Region(content_point(view)), note, sublime.LAYOUT_BLOCK)])
 
 
-# The tour
+# The trips of the trip above
 
 def show_tour(view, tour, walked, current, on_select):
-    """The tour's trips in order, each a link, and a box the user ticks for a trip walked
+    """tour's trips (a trip of trips) in order, each a link, and a box the user ticks for a trip walked
     (Jakub: never ticked by itself); the shown one in bold. Under them the tour map, once drawn
     (see draw_tour_map)."""
     if tour is None:
@@ -323,22 +324,23 @@ def tour_map_html(view):
     return "<br>" + "".join(rows)
 
 
-def read_walked(informator):
-    """The ids of the informator's trips the user has opened, kept across sessions."""
+def read_walked(parent):
+    """The ids of the trips the user ticked as walked in the trip of trips whose id is parent,
+    kept across sessions."""
     try:
         with open(WALKED, encoding="utf-8") as f:
-            return set(json.load(f).get(informator, []))
+            return set(json.load(f).get(parent, []))
     except (OSError, ValueError):
         return set()
 
 
-def save_walked(informator, walked):
+def save_walked(parent, walked):
     try:
         with open(WALKED, encoding="utf-8") as f:
             data = json.load(f)
     except (OSError, ValueError):
         data = {}
-    data[informator] = sorted(walked)
+    data[parent] = sorted(walked)
     os.makedirs(os.path.dirname(WALKED), exist_ok=True)
     with open(WALKED, "w", encoding="utf-8") as f:
         json.dump(data, f)

@@ -1,0 +1,77 @@
+{
+ "name": "Back and forward through trips",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "◀ ▶ in the Sights' header, primary+[and primary+]: each trip the guide shows goes into the window's history with its own conversation, starting from the question that called it; a step keeps the conversation shown and brings the other trip's back.",
+ "sights": [
+  "sw/subl_reader.py:1036-1042",
+  "sw/history.py:38-44",
+  "sw/subl_reader.py:1050-1062",
+  "sw/validator.py:104-116",
+  "sw/subl_reader.py:831-839",
+  "sw/history.py:7-9",
+  "sw/history.py:20-25",
+  "sw/subl_reader.py:1107-1110",
+  "sw/history.py:14-18",
+  "sw/history.py:11-12",
+  "sw/subl_reader.py:1112-1119",
+  "sw/subl_chat.py:144-149",
+  "sw/subl_commands.py:370-373",
+  "sw/subl_reader.py:1044-1048",
+  "sw/history.py:27-28",
+  "sw/history.py:30-35",
+  "sw/subl_chat.py:132-136"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 1039],
+   "to": [1, 38]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1040],
+   "to": [7, 1107]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1042],
+   "to": [10, 1112]
+  },
+  {
+   "type": "calls",
+   "from": [6, 25],
+   "to": [9, 11]
+  },
+  {
+   "type": "calls",
+   "from": [8, 16],
+   "to": [9, 11]
+  },
+  {
+   "type": "calls",
+   "from": [12, 373],
+   "to": [13, 1044]
+  },
+  {
+   "type": "calls",
+   "from": [13, 1047],
+   "to": [7, 1107]
+  },
+  {
+   "type": "calls",
+   "from": [13, 1048],
+   "to": [10, 1112]
+  },
+  {
+   "type": "calls",
+   "from": [15, 32],
+   "to": [14, 27]
+  },
+  {
+   "type": "calls",
+   "from": [15, 35],
+   "to": [9, 11]
+  }
+ ]
+}

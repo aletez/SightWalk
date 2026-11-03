@@ -1,0 +1,65 @@
+{
+ "name": "The ontology: collections and sights",
+ "kind": "survey",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "Members without order, sequences one can walk, places as paths into them, and the sight.",
+ "sights": [
+  "sw/ontology.py:26-27",
+  "sw/ontology.py:29-31",
+  "sw/ontology.py:33-34",
+  "sw/ontology.py:36-48",
+  "sw/ontology.py:50-52",
+  "sw/ontology.py:54-55",
+  "sw/ontology.py:147-148",
+  "sw/ontology.py:150-151",
+  "sw/ontology.py:62-63",
+  "sw/ontology.py:65-66",
+  "sw/ontology.py:68-70",
+  "sw/ontology.py:126-128",
+  "sw/ontology.py:130-138",
+  "sw/ontology.py:140-142",
+  "sw/ontology.py:144-145"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [2, 34],
+   "to": [3, 36]
+  },
+  {
+   "type": "calls",
+   "from": [3, 40],
+   "to": [1, 29]
+  },
+  {
+   "type": "calls",
+   "from": [3, 42],
+   "to": [4, 50]
+  },
+  {
+   "type": "calls",
+   "from": [3, 42],
+   "to": [5, 54]
+  },
+  {
+   "type": "calls",
+   "from": [3, 46],
+   "to": [5, 54]
+  },
+  {
+   "type": "calls",
+   "from": [3, 48],
+   "to": [5, 54]
+  },
+  {
+   "type": "calls",
+   "from": [6, 148],
+   "to": [13, 141]
+  },
+  {
+   "type": "calls",
+   "from": [11, 127],
+   "to": [0, 26]
+  }
+ ]
+}

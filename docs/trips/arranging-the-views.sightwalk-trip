@@ -1,0 +1,101 @@
+{
+ "name": "Arranging the views",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "After a new layout: every view into its group, then back at its place.",
+ "sights": [
+  "sw/subl_reader.py:519-537",
+  "sw/subl_reader.py:467-472",
+  "sw/subl_reader.py:441-456",
+  "sw/subl_geometry.py:128-137",
+  "sw/subl_reader.py:350-361",
+  "sw/subl_reader.py:474-503",
+  "sw/subl_views.py:63-66",
+  "sw/subl_reader.py:584-595",
+  "sw/subl_reader.py:554-562",
+  "sw/subl_reader.py:637-641",
+  "sw/subl_views.py:152-154",
+  "sw/subl_reader.py:906-913",
+  "sw/subl_reader.py:915-917",
+  "sw/subl_reader.py:745-754",
+  "sw/subl_reader.py:740-743",
+  "sw/subl_views.py:242-254"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 524],
+   "to": [1, 467]
+  },
+  {
+   "type": "calls",
+   "from": [0, 533],
+   "to": [13, 745]
+  },
+  {
+   "type": "calls",
+   "from": [0, 534],
+   "to": [11, 906]
+  },
+  {
+   "type": "calls",
+   "from": [0, 535],
+   "to": [11, 906]
+  },
+  {
+   "type": "calls",
+   "from": [0, 536],
+   "to": [7, 584]
+  },
+  {
+   "type": "calls",
+   "from": [0, 537],
+   "to": [7, 584]
+  },
+  {
+   "type": "calls",
+   "from": [1, 469],
+   "to": [2, 441]
+  },
+  {
+   "type": "calls",
+   "from": [1, 471],
+   "to": [5, 474]
+  },
+  {
+   "type": "calls",
+   "from": [1, 472],
+   "to": [6, 63]
+  },
+  {
+   "type": "calls",
+   "from": [7, 589],
+   "to": [8, 554]
+  },
+  {
+   "type": "calls",
+   "from": [11, 913],
+   "to": [12, 915]
+  },
+  {
+   "type": "calls",
+   "from": [13, 750],
+   "to": [14, 740]
+  },
+  {
+   "type": "calls",
+   "from": [13, 750],
+   "to": [15, 242]
+  },
+  {
+   "type": "calls",
+   "from": [13, 753],
+   "to": [14, 740]
+  },
+  {
+   "type": "calls",
+   "from": [13, 753],
+   "to": [15, 242]
+  }
+ ]
+}

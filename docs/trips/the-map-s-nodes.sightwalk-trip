@@ -1,0 +1,93 @@
+{
+ "name": "The Map's nodes",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "The trip's definitions and the calls its author named, as nodes for the graph.",
+ "sights": [
+  "sw/subl_reader.py:1306-1318",
+  "sw/subl_reader.py:1320-1328",
+  "sw/subl_reader.py:1523-1530",
+  "sw/subl_reader.py:1372-1386",
+  "sw/subl_reader.py:48-52",
+  "sw/subl_reader.py:1388-1392",
+  "sw/subl_reader.py:59-64",
+  "sw/callmap.py:33-39",
+  "sw/callmap.py:42-49",
+  "sw/callmap.py:28-30",
+  "sw/callmap.py:52-59",
+  "sw/callmap.py:42-49",
+  "sw/subl_vetting.py:132-140"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 1309],
+   "to": [3, 1372]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1313],
+   "to": [10, 52]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1315],
+   "to": [1, 1320]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1316],
+   "to": [11, 42]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1317],
+   "to": [11, 42]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1318],
+   "to": [2, 1523]
+  },
+  {
+   "type": "calls",
+   "from": [0, 1318],
+   "to": [12, 132]
+  },
+  {
+   "type": "calls",
+   "from": [3, 1378],
+   "to": [7, 33]
+  },
+  {
+   "type": "calls",
+   "from": [3, 1379],
+   "to": [4, 48]
+  },
+  {
+   "type": "calls",
+   "from": [3, 1383],
+   "to": [2, 1523]
+  },
+  {
+   "type": "calls",
+   "from": [3, 1384],
+   "to": [9, 28]
+  },
+  {
+   "type": "calls",
+   "from": [3, 1384],
+   "to": [5, 1388]
+  },
+  {
+   "type": "calls",
+   "from": [3, 1384],
+   "to": [6, 59]
+  },
+  {
+   "type": "calls",
+   "from": [10, 56],
+   "to": [11, 42]
+  }
+ ]
+}

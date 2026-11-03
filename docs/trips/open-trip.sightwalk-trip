@@ -1,0 +1,31 @@
+{
+ "name": "`open_trip`",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(b):200\">The file is read</here>, <calls at=\"(b):200 (d):269\">its trips too</calls>, and <here at=\"(a):130\">judged</here> like show, <calls at=\"(b):200 (e):287\">the sights of all its trips</calls>; the trip is <here at=\"(c):137\">visited</here> in the window, a trip of trips opened with its trips listed.",
+ "sights": [
+  "sw/validator.py:130-135",
+  "sw/subl_executor.py:200-209",
+  "sw/subl_executor.py:137-152",
+  "sw/ontology.py:269-278",
+  "sw/subl_executor.py:287-289",
+  "sw/subl_executor.py:292-294"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [1, 204],
+   "to": [3, 269]
+  },
+  {
+   "type": "calls",
+   "from": [1, 204],
+   "to": [5, 292]
+  },
+  {
+   "type": "calls",
+   "from": [1, 208],
+   "to": [4, 287]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Writing a trip",
+ "kind": "run",
+ "commit": "9ab036f9e8fe4954753d0254f8dedb27f7521797",
+ "story": "<here at=\"(a):251\">A trip</here> is written with <calls at=\"(a):251 (b):235\">its transitions</calls> and story, a trip of trips naming its trips' files; <here at=\"(c):262\">it is read back</here> the same way, and <here at=\"(d):281\">the JSON</here> keeps each place on one line.",
+ "sights": [
+  "sw/ontology.py:251-259",
+  "sw/ontology.py:235-237",
+  "sw/ontology.py:262-266",
+  "sw/ontology.py:281-285"
+ ],
+ "transitions": [
+  {
+   "type": "calls",
+   "from": [0, 258],
+   "to": [1, 235]
+  }
+ ]
+}

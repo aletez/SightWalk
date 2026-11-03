@@ -1,15 +1,16 @@
-"""SightWalk's ontology (Jakub, see DECISIONS.md): sights, trips, informators and tours, the
+"""SightWalk's ontology (Jakub, see DECISIONS.md): sights and trips of sights or of trips, the
 places in them and the transitions between places. Pure, no Sublime API: the Sublime side holds
 these objects (composition), it does not inherit from them."""
 
 import json
+import os
 import re
 
-# The transition types, each with the networks it may stand in (Jakub: the feature in the type,
-# not a second list): a trip's types stand in informators too.
-TYPES = {"calls": "trip", "returns": "trip", "leads_to": "trip", "unblocks": "trip",
-         "passes_data": "trip", "comparable": "trip", "own_trip": "informator"}
-TRIP_TYPES = tuple(name for name, network in TYPES.items() if network == "trip")
+# The transition types, each with the trips it may stand in (Jakub: the feature in the type, not
+# a second list): any trip, or only a trip of trips.
+TYPES = {"calls": "any", "returns": "any", "leads_to": "any", "unblocks": "any",
+         "passes_data": "any", "comparable": "any", "own_trip": "trips"}
+TRIP_TYPES = tuple(name for name, trips in TYPES.items() if trips == "any")
 KINDS = ("run", "comparison", "survey")
 
 
@@ -109,8 +110,8 @@ class Network(Collection):
     def problem(self, transition):
         if transition.type not in TYPES:
             return "unknown transition type %r (types: %s)" % (transition.type, ", ".join(TYPES))
-        if TYPES[transition.type] == "informator" and not isinstance(self, Informator):
-            return "%s belongs to an informator, not a trip" % transition.type
+        if TYPES[transition.type] == "trips" and not getattr(self, "of_trips", False):
+            return "%s belongs to a trip of trips" % transition.type
         for end in ("source", "target"):
             why = self.place_problem(getattr(transition, end))
             if why:
@@ -151,23 +152,36 @@ class Sight(Sequence):
 
 
 class Trip(Sequence, Network):
-    """A sequence of sights, read in order: whatever one show opens, or a trip prepared in an
-    informator. Of a kind (a run, the default; a comparison; a survey), each sight one function
-    at most, whole or a fragment; and a network of transitions between them: a place is ⟨⟩,
-    ⟨sight⟩ or ⟨sight, line⟩, a sight by its index (the user reads it by its name, (a), (b), see
+    """A sequence read in order: whatever one show opens, or a trip kept in a file. Its members
+    are sights, each one function at most, whole or a fragment; or trips, so trips nest at any
+    depth with no name for each level (Jakub, 2026-11-03: tour and informator were one thing
+    too many). For now a trip holds one or the other, never both. Of a kind (a run, the default;
+    a comparison; a survey), and a network of transitions between its places: ⟨⟩, ⟨member⟩ or
+    deeper, a member by its index (the user reads a sight by its name, (a), (b), see
     spec.sight_name). Its story, told by its Pioneer, ties it together (Jakub, 2026-10-20)."""
 
-    def __init__(self, name, sights, transitions=(), commit=None, kind="run", story=""):
+    def __init__(self, name, members, transitions=(), commit=None, kind="run", story=""):
         if kind not in KINDS:
             raise ValueError("%s: unknown kind %r (kinds: %s)" % (name, kind, ", ".join(KINDS)))
-        self.kind, self.story = kind, story
-        Network.__init__(self, name, sights, transitions, commit)
+        kinds = {type(member) for member in members}
+        if not kinds <= {Sight, Trip} or len(kinds) > 1:
+            raise ValueError("%s: members are all sights or all trips" % name)
+        self.kind, self.story, self.file = kind, story, None  # file: where it was read from
+        Network.__init__(self, name, members, transitions, commit)
+
+    @property
+    def of_trips(self):
+        return bool(self.members) and isinstance(self.members[0], Trip)
 
     def label(self):
-        return "the trip (sights 0 to %d)" % (len(self) - 1)
+        return "the trip (%s 0 to %d)" % ("trips" if self.of_trips else "sights", len(self) - 1)
 
     def member_label(self, key):
-        return "sight %r" % (key,)
+        return "%s %r" % ("trip" if self.of_trips else "sight", key)
+
+    def find(self, id):
+        """The member trip whose id is id, or None."""
+        return next((trip for trip in self.members if getattr(trip, "id", None) == id), None)
 
     def moved(self, sights):
         """The same trip over sights at new ranges (an edit moved them), keeping the transitions
@@ -177,44 +191,12 @@ class Trip(Sequence, Network):
         return trip
 
 
-class Informator(Network):
-    """A network of trips, without order: a place is ⟨⟩, ⟨trip⟩, ⟨trip, sight⟩ or
-    ⟨trip, sight, line⟩, a trip by its id. It keeps each trip's conversation (transcripts:
-    {trip id: text}), so a walk goes on where it stopped (Jakub)."""
-
-    def __init__(self, name, members, transitions=(), commit=None, transcripts=None):
-        super().__init__(name, members, transitions, commit)
-        self.transcripts = dict(transcripts or {})
-
-    def member(self, key):
-        return next((trip for trip in self.members if trip.id == key), None)
-
-    def label(self):
-        return "the informator " + self.name
-
-    def member_label(self, key):
-        return "trip %r" % (key,)
-
-
-class Tour(Sequence):
-    """One informator's trips in one order (Polish: turnus): laid out from the informator by the
-    transition types it follows, or chosen and ordered by an author under a name (types ())."""
-
-    def __init__(self, informator, trips, types=("leads_to",), name=None):
-        stray = [trip.id for trip in trips if informator.member(trip.id) is not trip]
-        if stray:
-            raise ValueError("not in %s: %s" % (informator.name, ", ".join(stray)))
-        super().__init__(trips)
-        self.informator, self.types = informator, tuple(types)
-        self.name = name or "%s: All trips" % informator.name
-
-
-def tour(informator, types=("leads_to", "unblocks")):
-    """The informator's trips in one order (Jakub): from each trip nothing leads to, on along
-    leads_to, depth first; a trip that unblocks another comes before it. Trips left over follow
-    in the informator's order."""
+def ordered(trip, types=("leads_to", "unblocks")):
+    """trip with its member trips in reading order (Jakub): from each one nothing leads to, on
+    along leads_to, depth first; one that unblocks another comes before it. Members left over
+    follow in their order. The transitions follow their members to their new places."""
     nexts, needs = {}, {}
-    for t in informator.transitions:
+    for t in trip.transitions:
         if t.type in types and t.source and t.target and t.source[0] != t.target[0]:
             if t.type == "unblocks":  # the target needs the source understood first
                 needs.setdefault(t.target[0], []).append(t.source[0])
@@ -222,9 +204,13 @@ def tour(informator, types=("leads_to", "unblocks")):
                 nexts.setdefault(t.source[0], []).append(t.target[0])
     reached = {target for targets in nexts.values() for target in targets}
     order = []
-    for trip in sorted(informator.members, key=lambda trip: trip.id in reached):
-        visit(trip.id, nexts, needs, order, set())
-    return Tour(informator, [informator.member(key) for key in order], types)
+    for key in sorted(range(len(trip)), key=lambda key: key in reached):
+        visit(key, nexts, needs, order, set())
+    new = {old: i for i, old in enumerate(order)}
+    moved = lambda place: (new[place[0]],) + tuple(place[1:]) if place else ()  # noqa: E731
+    return Trip(trip.name, [trip.members[key] for key in order],
+                [Transition(t.type, moved(t.source), moved(t.target)) for t in trip.transitions],
+                trip.commit, trip.kind, trip.story)
 
 
 def visit(key, nexts, needs, order, seen):
@@ -238,8 +224,13 @@ def visit(key, nexts, needs, order, seen):
         visit(target, nexts, needs, order, seen)
 
 
-# Files: a trip and an informator as JSON-ready data. An informator names its trips' files, so
-# a trip stays self-contained and can serve several informators.
+# Files: one format for a trip at any level, JSON in a .sightwalk-trip file (Jakub, 2026-11-03,
+# named after its first implementation, as .tmLanguage and .sublime-syntax). A trip of trips
+# names its members' files, relative to its own, so each stays self-contained and can serve
+# several trips.
+
+EXTENSION = ".sightwalk-trip"
+
 
 def transition_data(transition):
     return {"type": transition.type, "from": list(transition.source),
@@ -257,53 +248,38 @@ def transition_from(data):
     return Transition(data.get("type"), data.get("from") or (), data.get("to") or ())
 
 
-def trip_data(trip):
-    return {"name": trip.name, "kind": trip.kind, "commit": trip.commit, "story": trip.story,
-            "sights": [sight.spec for sight in trip],
-            "transitions": [transition_data(t) for t in trip.transitions]}
-
-
-def trip_from(data):
-    return Trip(data["name"], [Sight.parse(spec) for spec in data["sights"]],
-                [transition_from(t) for t in data.get("transitions", [])],
-                data.get("commit"), data.get("kind", "run"), data.get("story", ""))
-
-
-def informator_data(informator, files):
-    """files: {trip id: the trip's file, relative to the informator's}."""
-    data = {"name": informator.name, "commit": informator.commit,
-            "trips": [files[trip.id] for trip in informator.members],
-            "transitions": [transition_data(t) for t in informator.transitions]}
-    if informator.transcripts:
-        data["transcripts"] = informator.transcripts
+def trip_data(trip, files=None):
+    """files: {member trip's id: its file, relative to this one's}, for a trip of trips."""
+    data = {"name": trip.name, "kind": trip.kind, "commit": trip.commit, "story": trip.story}
+    if trip.of_trips:
+        data["trips"] = [files[member.id] for member in trip]
+    else:
+        data["sights"] = [sight.spec for sight in trip]
+    data["transitions"] = [transition_data(t) for t in trip.transitions]
     return data
 
 
-def informator_from(data, read_trip):
-    """read_trip(file) gives a trip's data."""
-    trips = [trip_from(read_trip(file)) for file in data["trips"]]
-    return Informator(data["name"], trips, [transition_from(t) for t in data["transitions"]],
-                      data.get("commit"), data.get("transcripts"))
+def trip_from(data, trips=None):
+    """trips: the member trips, read from the files data names, for a trip of trips."""
+    members = trips if "trips" in data else [Sight.parse(spec) for spec in data["sights"]]
+    return Trip(data["name"], members, [transition_from(t) for t in data.get("transitions", [])],
+                data.get("commit"), data.get("kind", "run"), data.get("story", ""))
+
+
+def load(path, read):
+    """The trip in the file path, its member trips read from theirs; read(path) gives a file's
+    data."""
+    data = read(path)
+    folder = os.path.dirname(path)
+    trips = [load(os.path.normpath(os.path.join(folder, file)), read)
+             for file in data.get("trips", [])]
+    trip = trip_from(data, trips)
+    trip.file = path
+    return trip
 
 
 def dumps(data):
-    """JSON for a trip's or an informator's file: indented, each place on one line, [3, 42]."""
+    """JSON for a trip's file: indented, each place on one line, [3, 42]."""
     text = json.dumps(data, indent=1, ensure_ascii=False)
     return re.sub(r"\[\s*([^\[\]{}\"]*?)\s*\]",
                   lambda m: "[%s]" % re.sub(r",\s+", ", ", m.group(1)), text) + "\n"
-
-
-def tour_data(tour, informator_file):
-    """An author's tour: its name, its informator's file (relative to the tour's) and its
-    trips' ids in order."""
-    return {"name": tour.name, "informator": informator_file,
-            "trips": [trip.id for trip in tour]}
-
-
-def tour_from(data, informator):
-    missing = [key for key in data["trips"] if informator.member(key) is None]
-    if missing:
-        raise ValueError("%s: no such trips in %s: %s" % (data["name"], informator.name,
-                                                         ", ".join(missing)))
-    return Tour(informator, [informator.member(key) for key in data["trips"]], (),
-                   data["name"])
